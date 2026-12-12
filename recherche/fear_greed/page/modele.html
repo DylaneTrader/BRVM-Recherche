@@ -5,46 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fear &amp; Greed BRVM</title>
 <meta name="description" content="Indice de sentiment du marché de la BRVM, de 0 (peur extrême) à 100 (cupidité extrême), mis à jour chaque séance, et les résultats de l'étude qui le fonde.">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEVunecuXo8xYZMTK3gbTHZmktoRWWFQZ61IdrBqluAmZqeQrvsAAP8fUHx6f/is0v8zY5d4eHgALT14o/NGdK4dTXYfL7l////Q3v+Fr/wAJj5AbaVVqqoAf/9TgrOAqfz/AAD/f/8AAAABM1EALUoVRm5xm+f9//94pPQMPWEXSXEAf38pWYlLd7QA//8lVoQxaDN5AAAAMHRSTlMgn2cDoe4IGFlaDRUB4gYT9gIEl6daAwILW/7+AwJi/gECAP799vwE+vnQAvv9Ac//yBzgAAAEvUlEQVR42tVXZ7PqOAyV7fQKt7+yzQXHqf//361sk0BImMt978uuZsgAiY4lHbUA/02B/zTAGGe/A3D8TQsqzmv6Alz/IkDHgag+yYtftKDjaSnKzc2YAB8fAWAclFQpjxjHD+MsrqoqijgcKM8eAYg4EVIk9usqBkQQvPc5QMF1K83BBPSVTIRSQgEgzigxIngIgDNNhBjCw6EXfXjoe6Xspe+FoOjeAwBHGwPRD+GAOM2pCcUhHIZBCVIX+iEWKg7l9+9SoJg+PDWDNAKjgiQUD+aBpiXab6UXKjyFQihFUr3RvwPQcaLQaIcghVRoQpnm7sajAFQZ6TywEP0wnFSAefSVWgBiU8EDKAegu6/UwpvNmlmkKg8l+VoxxXoxwCJIiYVx44Gu3qsqvgMQ81hd9JGCMp+rSFc5VACfWMB4IK71k81zOUCeps/P91iIr/WxAubzRw6QWsUQ0wslvQAUV0n+tDJACprPJQA8bZxm05xOpwbuVWPeXgOohCTnEI4VnBax+h4gZhmPk6WPVl1k1hYEygdxRJjn5krfWeDdI8FSqYzTVQgEoYLoN64xm+F5Vvf2Owt0QgJiAnTdScbTFYfIAhGGWicgbc7nN6E/3dZnTpzB53Y3on6/1sdqELKtZ3V7mfXxwlz/kyL4mOdBWtoKNDcgIvkWenXL4KyPV6TMTOhmjuyPzPpj7ZcmvHFD9l79OT2C1X+feWU8SSaVaIxl7KrQK8pD00u5ItOp47ljgemTL6lc8I9pwr/tJK0TopYaCptBrIw4hVa9eucLc7MLpeaYCGj8dFHHL2ETrgLxYln86QJ16awQ8UwlttnXSSnEjc3Yji8/zSvPtqMWnrB74QzO6WTELXlDg+34gkeB8V0AnEDW9VvaXNhOCxdYEXxn4UBQT5tQRmwQhtO1CW21s3WAtsQZ1dLUbE1A6sOLPX2bb/s6uFL4M/64qZ82OPsQXkVEBZztAPhho8m6BxEXeAswN/fDX4OoNgjWgiJjjOl2DUAXC5Yo/ghxPWD7bb1y4/jahRhDcomBdJ9etJvpCHMXzVYkSAOBT2cHYEpCWjseyk0YF4BoHiHndAxqZYva0dhiqXFtEe+6EC0kqMkHw1DrlBx+yJLk7gkcNdhU9veDbg6BSmqtPZaKE0xPpSY8PSsQIFXYtJ52Z+MRoHXmK9e7Ix824ocDcbWLi18pWxh3E6l64q82Dc2EZVn4qSaRB0Z9q3zyS5PYrmgOQOO0+vaCT06JDfGRxy6niW3ZJdJh97Ijliz+Wd4Z75BaAKrdBtMVmXUHCe+wTIytQdxUHQWK7lnwjrMS0Gqcn9HxvOZij8V4/+FHJC3YyDXa0m72ZAcAdrolxm2Q2grOBesv0TyO/iHnGGCi757vXYiwIxjK2IUi6ndCu+ZIE/Ms/ptOSc12V5yjfwxXczzno67rHHKoW5eLtXO9/eR9QQPY0p1IEEworROXStNhMn60ppDXd7e5Utlu6jqiXGRercT5h8E9bbvmOgBKplYhhlFiV5TCW6qdAgpFsR9ErWt8GUhTivJKXshZXsgrvijQJM1iwAK5G4MsevANk433F83x2HWx7WuMvWXRWezvN8ayn1131P/Xd+eH5F9wiuwMIHY2sQAAAABJRU5ErkJggg==">
 <style>
-:root{--fond:#f6f4ef;--carte:#fff;--texte:#1b2433;--doux:#5c6676;--trait:#e3dfd5;--encre:#0b1f3a;--accent:#1f5fa8;--or:#c9a24a;--code:#efece5;--ombre:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.06);--rayon:14px;--serif:"Times New Roman",Times,"Liberation Serif",serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#0c1118;--carte:#141b25;--texte:#e6e9ee;--doux:#9aa4b2;--trait:#263142;--accent:#6aa6e8;--code:#1b2430;--ombre:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
-:root[data-theme="dark"]{--fond:#0c1118;--carte:#141b25;--texte:#e6e9ee;--doux:#9aa4b2;--trait:#263142;--accent:#6aa6e8;--code:#1b2430}
+/* Charte commune avec BRVM Analytics et FinanceMatrix : bleu marine royal, accent fruit du serpent, neutres froids, Cambria */
+:root{--primary-100:#F2F5FF;--primary-200:#B9CCFE;--primary-300:#7EA7F9;--primary-400:#4284EB;--primary-500:#0C64CF;--primary-600:#0456A4;--primary-700:#01467A;--primary-800:#003250;--primary-900:#001A26;--accent-400:#EF5C4B;--neutral-100:#FAFAFC;--neutral-200:#E7E8ED;--neutral-700:#686D71;--fond:var(--neutral-100);--fond-degrade:linear-gradient(180deg,var(--neutral-100) 0%,var(--primary-100) 100%);--carte:#fff;--texte:var(--primary-900);--doux:var(--neutral-700);--trait:var(--neutral-200);--encre:var(--primary-900);--accent:var(--primary-500);--or:var(--primary-300);--code:var(--primary-100);--ombre:0 2px 4px rgba(0,50,80,.07),0 6px 16px rgba(0,50,80,.07);--rayon:10px;--serif:Cambria,Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#00121B;--fond-degrade:linear-gradient(180deg,#00121B 0%,var(--primary-900) 100%);--carte:#00283D;--texte:var(--primary-100);--doux:var(--primary-200);--trait:var(--primary-700);--accent:var(--primary-300);--code:var(--primary-800);--ombre:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{--fond:#00121B;--fond-degrade:linear-gradient(180deg,#00121B 0%,var(--primary-900) 100%);--carte:#00283D;--texte:var(--primary-100);--doux:var(--primary-200);--trait:var(--primary-700);--accent:var(--primary-300);--code:var(--primary-800)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--fond-degrade) fixed;background-color:var(--fond);color:var(--texte);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
-h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.012em}
+h1{letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--primary-400);outline-offset:2px}
 .conteneur{width:100%;max-width:1280px;margin:0 auto;padding:0 32px}
 @media (max-width:640px){.conteneur{padding:0 16px}body{font-size:17px}}
-.barre-haut{position:sticky;top:0;z-index:10;background:rgba(11,31,58,.95);backdrop-filter:blur(8px);color:#fff}
+.barre-haut{position:sticky;top:0;z-index:10;background:rgba(0,26,38,.94);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);color:#fff;border-bottom:1px solid var(--primary-700)}
 .barre-haut .conteneur{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
-.marque{color:#fff;text-decoration:none;font-size:1.2rem;font-weight:700}
-.marque span{color:var(--or)}
+.marque{color:#fff;text-decoration:none;font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:10px}
+.logo{display:block;width:34px;height:34px;flex:none}
+.marque .nom span{color:var(--or)}
 .barre-haut nav{display:flex;gap:22px}
-.barre-haut nav a{color:rgba(255,255,255,.82);text-decoration:none;font-size:1rem}
+.barre-haut nav a{color:var(--primary-200);text-decoration:none;font-size:1rem}
 .barre-haut nav a:hover{color:#fff}
 @media (max-width:760px){.barre-haut nav a:not(:last-child){display:none}}
 .surtitre{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--or);margin:0 0 10px}
-.hero{background:radial-gradient(1000px 480px at 15% -10%,#1d4f8f 0%,transparent 60%),linear-gradient(160deg,var(--encre) 0%,#0e2748 100%);color:#fff;padding:56px 0 64px}
+.hero{background:radial-gradient(1000px 480px at 15% -10%,var(--primary-700) 0%,transparent 60%),linear-gradient(160deg,var(--primary-900) 0%,var(--primary-800) 100%);color:#fff;padding:56px 0 64px}
 .hero-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 @media (max-width:980px){.hero-grille{grid-template-columns:minmax(0,1fr)}}
 .jauge{width:100%;max-width:520px;display:block;margin:0 auto}
-.jauge .graduation{font-size:15px;fill:rgba(255,255,255,.65);font-family:var(--serif)}
+.jauge .graduation{font-size:15px;fill:var(--primary-200);font-family:var(--serif)}
 .jauge .aiguille{stroke:#fff}.jauge .pivot{fill:#fff}
 .lecture{text-align:center;margin-top:-8px}
 .lecture .valeur{font-size:5rem;font-weight:700;line-height:1}
 .lecture .zone{font-size:1.6rem;font-weight:700}
 .hero h1{font-size:clamp(2rem,4vw,3.1rem);margin-bottom:14px}
-.chapo{color:rgba(255,255,255,.85);font-size:1.15rem;margin:0 0 24px;max-width:60ch}
+.chapo{color:var(--primary-100);font-size:1.15rem;margin:0 0 24px;max-width:60ch}
 .rappels{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media (max-width:640px){.rappels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.rappels li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
-.rappels span{display:block;color:rgba(255,255,255,.65);font-size:.85rem}
-.rappels b{display:block;font-size:1.8rem;line-height:1.2}
-.rappels small{color:rgba(255,255,255,.75);font-size:.85rem}
+.rappels li{background:rgba(255,255,255,.06);border:1px solid var(--primary-700);border-radius:10px;padding:12px 14px}
+.rappels span{display:block;color:var(--primary-200);font-size:.85rem}
+.rappels b{display:block;font-size:1.8rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.rappels small{color:var(--primary-200);font-size:.85rem}
 .boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.bouton{display:inline-flex;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:1rem}
-.bouton.plein{background:var(--or);border-color:var(--or);color:var(--encre);font-weight:700}
+.bouton{display:inline-flex;padding:10px 20px;border-radius:8px;border:1px solid var(--primary-300);background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:1rem;font-weight:600;transition:transform 100ms ease-out,background-color 120ms ease-out}
+.bouton:hover{background:rgba(255,255,255,.16)}
+.bouton:active{transform:scale(.97)}
+.bouton.plein{background:var(--primary-500);border-color:var(--primary-500);color:#fff;font-weight:700}
+.bouton.plein:hover{background:var(--primary-600);border-color:var(--primary-600)}
 .bloc{padding:64px 0}
 .bloc-doux{background:var(--code)}
 .bloc h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:8px}
@@ -89,7 +97,7 @@ h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
 .defile{overflow-x:auto}
 .calendrier{border-collapse:separate;border-spacing:3px;width:100%;font-variant-numeric:tabular-nums}
 .calendrier th{font-weight:400;color:var(--doux);font-size:.85rem;padding:2px 4px}
-.calendrier td{text-align:center;font-size:.85rem;color:#1b2433;border-radius:4px;padding:5px 2px;min-width:30px}
+.calendrier td{text-align:center;font-size:.85rem;color:#001A26;border-radius:4px;padding:5px 2px;min-width:30px}
 .resume{font-size:1.12rem;max-width:80ch}
 .resultats{counter-reset:r}
 .resultat{position:relative;padding-top:52px}
@@ -106,16 +114,16 @@ h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
 .recos ul{margin:0;padding-left:20px}
 .recos li{margin-bottom:8px}
 .methode{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.methode li{background:var(--carte);border:1px solid var(--trait);border-left:4px solid var(--or);border-radius:10px;padding:14px 16px}
+.methode li{background:var(--carte);border:1px solid var(--trait);border-left:4px solid var(--primary-500);border-radius:10px;padding:14px 16px}
 .methode small{display:block;color:var(--doux);text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
-.pied{background:var(--encre);color:rgba(255,255,255,.75);padding:32px 0;font-size:.95rem}
+.pied{background:var(--primary-900);color:var(--primary-200);padding:32px 0;font-size:.95rem}
 .pied a{color:var(--or)}
 .pied p{margin:4px 0}
 </style>
 </head>
 <body>
 <header class="barre-haut"><div class="conteneur">
-  <a class="marque" href="#">Fear <span>&amp;</span> Greed BRVM</a>
+  <a class="marque" href="#"><img class="logo" alt="" width="34" height="34" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEVwoPezzPqv2vvT4fzT4v3N3vyOs/qIq/bN4fi4z/t///8A//8pZfQAMfeLsvx8pfiIsftMevN8p/i4uLhqtLSpyf///78AAKoAf39/f39VVaq//7//f///qv8AAAD09v7///+QtfyFq/jk7P3Z5v2+vv/Y5f0AAP+rxfvZ5vzj7f3I2fzY5v2Stfp/f/+qqv+B7BwfAAAAMHRSTlMYWhuZ7F9ZHw+pAgEPBsv9lxBcAwP/BAMCAgMEAgMA/QL7/fb4BLAC/s7Rb5EwAgPKWG00AAAEXUlEQVR42tVX2XKjSgztjSWAnTi5M3NXtTD7/v9/N+puvIBxham8zFVVYhdGB+lIOmoYfNHYbw2AU/EVgBG/FgG5M++FAa6v7gRAYH2mufjM/xkAgt/qbP18EC/B+tI2wAgs19qHEBHQ2BTRn4BB830ACFJrupmsur8udb8LIMYflIDK+s7rm77j0guCQQiv1FrujKCie+s0z3OdfzP/M5UbI1rhYx8HglJQdVrrrH49n1Ot0rquc10miDurEGTaWabS8ysBme/lQxGeAFRY8VwpC6B0llIIhFDyCuJdfRAjlCZoNQeRUwi5T7fiuLOREDx9Z6quzxnxL/bPQgxDX14BcgLQkuGvDBMD20sXhFxRC33/FQBRSb2wfFgXAMeIsb+flRHF0r+5DhZGE2PTH5/2QXnvnvHHKWRs8P23t2dVWAbQX6UgJk/fOB6P55Tsnd2ldMcA9AuALoG/3C8T+OnFCIFtp0By1C4AaB7nEOIoIE9n1t8BfIgCBYfxGky4pNCT2pEYE3lv6c2/sBG4AStLCLcbkTjotEwE6TyRd+/P5ipUXPaStGIGCMBf+uvsxegTdXLgXxJIjy5/RpoVuJJ1xJCbJD9bAWiSkuYEzBBonn3zB5OG67nS9XqEwI1/9gDC34/O/Uifx2Dmn9meaYw/fcMC4cBd1KQ/S1Nn6/7m/8nM86NLJ47AfaV5YvzpwnCZgfqsVkRY98Aopj+4dGcOTm1DnTqRe8L7W+QpCdnCvh3fBsoxWuwow0FJRQ6J4gNftE+WvqYLImhTwsRmoq4AE4jMrpsTb9bUGzm+bycQG8sVodMDVKxbu1sazvdZ8GlD0yyA7MpMbxjRdr6rBb+26j1AAfzaK5+EoAT8uxFBxUwjth3fCEHds5DnLUN81MSKRsEXyWp+WvlAY/1KwvLfhqjGaCdyoWG67F0lz7dKKuoLcWnAhSrHU1HgYdl30rtEcKOmTh+3+0WRImBLDtvhgQOzJhvibBNgraJaD71rZwfQlL3tUsVg3AbAlYhpebI52HlovYRUxyA+TSGkdpqL1cwtyW1Mda1zafZyiJRUe8JtgBGCq4Afqhkr9KyuNIlZdPQIf5a1DYBoGuY5FIaOORvppKq0ostgaDQ10rgFMBZzFynq9uqyVFoxeW4Gv5tNMzisje2MMYj3F8M0N6o2zWtVUjA2Lk6KMet8A8Xmeme+AfAqqzO0l41bezCRDxeAqnTjOD0CRMH7e0DZmlRH11NBY/mOCI+y8azSEqgaNg/bzGw3brbCfCzGAgbqyrLCKURpOPgH0ABsyoFN4cNMchdeS+wytjrf28qEAjtiqKhgU5Hcacinz0OSnE4mpsTQ0CfMnnOaT95YKhaY25Qsy6ZpW2XNDUDTZG618oE9PY3JVu+ynE5J8RYAl/Sc7DPvtpFdgPE2idWBDSLkvCPz5MvVpNfJruNcCMEO1VMOcN/bHZ1z4+evfTiOI8maNbyZuyDoR/y/vjvvsp/sfMybGRUzGAAAAABJRU5ErkJggg=="><span class="nom">Fear <span>&amp;</span> Greed BRVM</span></a>
   <nav><a href="#aujourdhui">Aujourd'hui</a><a href="#historique">Historique</a><a href="#methode">Méthode</a><a href="#etude">L'étude</a></nav>
 </div></header>
 
