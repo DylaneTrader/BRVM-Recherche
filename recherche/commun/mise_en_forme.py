@@ -6,7 +6,12 @@ chiffres.json, les tableaux (CSV) et les figures (PNG)."""
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
+import tempfile
+import zipfile
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
@@ -21,15 +26,33 @@ from latex2mathml.converter import convert
 from lxml import etree
 
 SORTIE = Path("sortie")
-XSL = Path(r"C:\Program Files\Microsoft Office\root\Office16\MML2OMML.XSL")
-POLICE = "Cambria"
+# Feuille de Word qui convertit MathML en équations Word ; RECHERCHE_MML2OMML peut en désigner une autre.
+# Sans elle (Linux, macOS), les équations passent par pandoc, qui écrit aussi des équations Word natives.
+XSL = Path(os.environ.get("RECHERCHE_MML2OMML", r"C:\Program Files\Microsoft Office\root\Office16\MML2OMML.XSL"))
+POLICE = "Times New Roman"
 ENCRE = RGBColor(0x1F, 0x29, 0x33)
 BLEU = RGBColor(0x1F, 0x4E, 0x79)
 FOND_EN_TETE, BORDURE = "DCE6F2", "9FB3C8"     # en-tête et filets des tableaux
 NBSP, FINE = "\u00a0", "\u202f"
 
 CHIFFRES: dict = {}
-_XSLT = etree.XSLT(etree.parse(str(XSL)))
+_XSLT = etree.XSLT(etree.parse(str(XSL))) if XSL.exists() else None
+_M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+
+
+@lru_cache(maxsize=None)
+def _omml_pandoc(latex: str) -> bytes:
+    """Équation Word (OMML) d'une formule LaTeX, écrite par pandoc dans un document temporaire."""
+    with tempfile.TemporaryDirectory() as tmp:
+        docx = Path(tmp) / "eq.docx"
+        subprocess.run(["pandoc", "-f", "markdown", "-o", str(docx)], input=f"$${latex}$$",
+                       text=True, check=True, capture_output=True)
+        with zipfile.ZipFile(docx) as z:
+            racine = etree.fromstring(z.read("word/document.xml"))
+    eq = racine.find(f".//{{{_M}}}oMath")
+    if eq is None:
+        raise ValueError(f"équation non convertie : {latex}")
+    return etree.tostring(eq)
 
 
 def configurer(sortie: Path) -> None:
@@ -229,6 +252,8 @@ class Article:
 
     # -- équations --
     def _omml(self, latex: str):
+        if _XSLT is None:
+            return etree.fromstring(_omml_pandoc(latex))
         return etree.fromstring(etree.tostring(_XSLT(etree.fromstring(convert(latex).encode())).getroot()))
 
     def equation(self, label: str | None, latex: str) -> None:
