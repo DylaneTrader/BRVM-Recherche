@@ -4,7 +4,7 @@ Travaux de recherche sur la BRVM (Bourse Régionale des Valeurs Mobilières), de
 ne collecte rien : il lit, à un commit figé, les données du dépôt `DylaneTrader/Scraper-BRVM`.
 
 - `recherche/` : les études (Fear & Greed BRVM, régime de marché, score de risque, saisonnalité des volumes,
-  backtest naïf, ratios réglementaires), le code partagé (`recherche/commun/`) et la source des données
+  backtest naïf, ratios réglementaires, Black-Litterman, détachement du dividende), le code partagé (`recherche/commun/`) et la source des données
   (`recherche/sources.json`). Voir [recherche/README.md](recherche/README.md).
 - `.claude/skills/recherche-brvm/` : la procédure en cinq phases suivie par chaque étude.
 
