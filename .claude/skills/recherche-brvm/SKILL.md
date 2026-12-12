@@ -13,7 +13,7 @@ description: >
   À UTILISER dès que l'utilisateur propose un sujet de recherche ou d'article,
   demande la pertinence d'un sujet, une revue de littérature, une critique
   d'hypothèses, le code ou la rédaction d'une étude dans recherche/, ou
-  revient sur une étude existante (fear_greed, score_risque…).
+  revient sur une étude existante (fear_greed, regime_marche…).
 ---
 
 # Conduire une recherche sur la BRVM

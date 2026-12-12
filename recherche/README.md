@@ -8,13 +8,14 @@ Ce dépôt public ne contient que le code de calcul de chaque étude et, une foi
 |---|---|---|
 | [`fear_greed/`](fear_greed/README.md) | Indice de sentiment Fear & Greed BRVM : construction et validation | Article rédigé (Prix de la Recherche des 30 ans de la BRVM) ; `sortie/` et l'article datent de l'ancienne source (voir son README) |
 | [`regime_marche/`](regime_marche/README.md) | Régime de marché par les moyennes mobiles et participation des titres | Phase 4 terminée sans validation de l'utilisateur (hypothèses figées par Claude avant calcul, le 12/12/2026) ; en attente de relecture |
-| [`score_risque/`](score_risque/README.md) | Score de risque des titres et régimes de volatilité | Phase 4 terminée sans validation de l'utilisateur (hypothèses figées par Claude avant calcul, le 12/12/2026) ; en attente de relecture |
 | [`saisonnalite_volumes/`](saisonnalite_volumes/README.md) | Saisonnalité des volumes échangés | Phase 4 terminée sans validation de l'utilisateur (hypothèses figées par Claude avant calcul, le 12/12/2026) ; en attente de relecture |
 | [`backtest_naif/`](backtest_naif/README.md) | De combien un backtest naïf surestime-t-il une stratégie sur la BRVM ? | Phase 4 terminée sans validation de l'utilisateur (hypothèses figées par Claude avant calcul, le 12/12/2026) ; en attente de relecture |
 | [`ratios_reglementaires/`](ratios_reglementaires/README.md) | Prévision probabiliste et stress des ratios réglementaires (portefeuille actions ; FCP à quatre classes d'actifs) | Phase 4 terminée sans validation de l'utilisateur (hypothèses figées par Claude avant calcul, le 12/12/2026) ; en attente de relecture |
 | [`black_litterman/`](black_litterman/README.md) | Le modèle Black-Litterman sur la BRVM : a priori d'équilibre, vues et rotation, face aux parts égales | Phase 4 terminée sans validation de l'utilisateur (hypothèses figées par Claude avant calcul, le 12/12/2026) ; en attente de relecture |
 | [`detachement_dividende/`](detachement_dividende/README.md) | Comportement des cours autour du détachement du dividende | Phase 4 terminée sans validation de l'utilisateur (hypothèses figées par Claude avant calcul, le 12/12/2026) ; en attente de relecture |
 | `commun/` | Code partagé : accès aux données, règles de marché, mise en forme Word | |
+
+Étude retirée : `score_risque/` (score de risque des titres et régimes de volatilité), retirée le 12/12/2026 à la demande de l'auteur. Le score composite classait bien les titres, mais n'apportait presque rien de plus que la volatilité seule. Son code reste dans l'historique git du dépôt.
 
 ## Procédure
 
