@@ -16,6 +16,7 @@ recherche/*/article.py
 recherche/*/declaration_ia.py
 recherche/*/exporter.ps1
 recherche/*/0[0-9]_*.md
+recherche/*/brouillon/
 
 # Claude Code : réglages locaux
 .claude/settings.local.json
