@@ -1,0 +1,10 @@
+﻿comparaison;concordance;n
+direction_ps_mensuel;0,8617511520737328;217
+direction_markov_mensuel;0,3870967741935484;217
+direction_ps_quotidien;0,8445168295331161;4605
+direction_markov_quotidien;0,40781758957654723;4605
+direction_markov_filtre_mensuel;0,3778801843317972;217
+ps_markov_mensuel;0,35398230088495575;226
+direction_sauts_mensuel;0,4470046082949309;217
+ps_sauts_mensuel;0,4311111111111111;225
+markov_sauts_mensuel;0,7911111111111111;225
