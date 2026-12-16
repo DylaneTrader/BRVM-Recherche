@@ -9,6 +9,7 @@
 
 | 2026-12-16 | 5. Relecture | L'auteur demande les filtres exacts et joint un tableau de quatre méthodologies (FTSE, DJIMI, S&P, Bursa Malaysia) | Filtres détaillés dans le README avec leur source ; ajout exploratoire, hors hypothèses, de DJIM avant mars 2023 et de Bursa Malaysia |
 | 2026-12-16 | 5. Relecture | L'auteur retient S&P 2026 pour BRVM Analytics et demande l'article | Indice de BRVM Analytics passé à S&P 2026 avec tampon, revue trimestrielle, capitalisation plafonnée à 20 % (brvm-app 766e70d) ; article Word en brouillon, hors du dépôt |
+| 2026-12-16 | 5. Relecture | L'auteur demande de refaire l'étude après la lecture par OCR des rapports scannés (Scraper-BRVM jusqu'à `c4bb6ac`) | Source `brvm_charia` avancée de `b6f0806` à `c4bb6ac` ; hypothèses, variantes et code inchangés. H1 confirmée (Jaccard 0,65 vers 0,47), H2 confirmée (non évaluables 22,5 vers 21,4, non conformes 2,2 vers 2,9), H3 non concluante devient confirmée (Spearman 0,78 vers 0,68), H4 et H5 toujours non testables en principal (robustesse : H4 confirmée, H5 non rejetée), H6 rejetée (aussi à 36 mois, où elle était confirmée), H7 non concluante. S&P 2026 : 5 titres au moins à 16 revues sur 30 (4 avant), 9 titres au 30/09/2026 (5 avant). Avec des bilans de 36 mois, l'étude retrouve les 11 titres de BRVM Analytics. Article Word mis à jour |
 
 ## Écarts au plan
 

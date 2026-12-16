@@ -27,23 +27,25 @@ Revenus non conformes < 5 % pour tous (S&P depuis 2023 : intérêts compris ; DJ
 
 Postes : dette = dettes financières (à défaut, part non courante + part courante) + trésorerie passif ; liquidités = trésorerie actif + titres de placement ; créances = créances clients ; bilan publié sur brvm.org à la date de revue, clôturé depuis moins de 24 mois ; capitalisation = cours x nombre d'actions actuel, moyenne sur au moins 120 séances. Tampons (S&P : 2 points et 3 revues ; MSCI : 30 % à l'entrée, 33,33 % pour rester ; FTSE : bande de 31,667 % à 35 %) testés en variantes, pas dans l'analyse principale.
 
-DJIM_2023 et BURSA ont été ajoutés après les résultats, à la relecture de l'auteur : ils sont hors des hypothèses (`sortie/t13_standards_exploratoires.csv`). Bursa Malaysia garde au moins 5 titres conformes à 21 revues sur 30 (S&P 2026 : 4), avec 6 titres au 30/09/2026.
+DJIM_2023 et BURSA ont été ajoutés après les résultats, à la relecture de l'auteur : ils sont hors des hypothèses (`sortie/t13_standards_exploratoires.csv`). Bursa Malaysia garde au moins 5 titres conformes à 26 revues sur 30 (S&P 2026 : 16), avec 10 titres au 30/09/2026.
 
-## Résultats (données du 15/12/2026, revues trimestrielles de mars 2019 à septembre 2026)
+## Résultats (données au 15/12/2026, Scraper-BRVM `c4bb6ac`, revues trimestrielles de mars 2019 à septembre 2026)
 
-Analyse principale : bilan de moins de 24 mois, au moins 5 titres conformes. Robustesse prévue : 3 titres, bilan de 36 mois.
+Analyse principale : bilan de moins de 24 mois, au moins 5 titres conformes. Robustesse prévue : 3 titres, bilan de 36 mois. Données relancées le 16/12/2026 après la lecture par OCR des rapports scannés (voir le JOURNAL pour les résultats de la première version).
 
-- **H1, les standards ne s'accordent pas : confirmée.** Indice de Jaccard moyen entre les listes conformes : 0,65. Deux familles se dessinent : les standards rapportés à la capitalisation s'accordent entre eux (S&P 2026 et DJIM 2026 : 0,99 ; S&P 2026 et AAOIFI : 0,87), ceux rapportés au total de l'actif aussi (MSCI et FTSE : 0,83), mais les deux familles se recouvrent à 0,5 environ.
-- **H2, les données manquantes bornent l'univers : confirmée.** Sur 26 à 28 sociétés admises par le filtre d'activités, 22,5 en moyenne sont non évaluables (un poste du bilan n'est pas lu) contre 2,2 non conformes, à chaque revue.
-- **H3, le dénominateur change le classement : non concluante.** Corrélation de rang moyenne de 0,78 entre le ratio de dette sur capitalisation et sur total de l'actif (8 titres en moyenne, 21 revues).
-- **H4 et H5, performance face au marché : non testables dans l'analyse principale**, car la variante de base (méthode de BRVM Analytics) n'atteint jamais 5 titres conformes avec des bilans de moins de 24 mois. En robustesse (3 titres, de juin 2022 à décembre 2026, 54 mois) : volatilité de 37 % par an contre 15 % pour le marché (rapport des variances 5,9 ; p de Holm 0,004 : H4 confirmée) ; écart de rendement de +1,4 point par an, intervalle à 95 % de -21 à +34 points (p = 0,93 : H5 non rejetée, sans puissance). Même constat pour S&P 2026, DJIM 2026 et AAOIFI : 2 à 2,5 fois plus volatils que le marché, rendement indiscernable.
-- **H6, construction contre standard : rejetée** (3 titres, bilans de 24 mois : écart-type des rendements de 11,6 points entre standards, 2,3 points entre pondérations ; confirmée de justesse avec des bilans de 36 mois). Avec 5 titres ou moins, le plafond de 20 % impose des parts égales : la pondération ne joue presque plus.
-- **H7, capitalisation moyenne et rotation : non concluante.** La capitalisation du jour fait tourner l'indice plus que les moyennes (37 % par an contre 30 % pour 12 et 36 mois, 3 titres) ; entre 12, 24 et 36 mois, pas de baisse régulière.
-- **Fréquence de revue** (base, 3 titres) : rotation de 30 % par an en trimestriel, 21 % en semestriel, 17 % en annuel, pour des rendements proches (24,7 %, 24,2 % et 23,9 % par an). Les trois quarts des changements de liste tombent aux revues de mars et de juin, quand paraissent les comptes annuels.
-- **Revenus non conformes** : lus pour 4 sociétés sur 28 seulement ; le test des 5 % ne peut presque jamais s'appliquer.
-- **Composition au 30/09/2026** : S&P 2026 et DJIM 2026 retiennent Servair, Orange CI, Tractafric, Sonatel et Total Sénégal ; AAOIFI 8 titres ; la méthode actuelle de BRVM Analytics 4 titres avec des bilans de moins de 24 mois.
+- **H1, les standards ne s'accordent pas : confirmée.** Indice de Jaccard moyen entre les listes conformes : 0,47 (0,65 avant l'OCR). Deux familles : les standards rapportés à la capitalisation (S&P 2026 et DJIM 2026 : 0,94 ; S&P 2026 et AAOIFI : 0,81), ceux rapportés au total de l'actif (MSCI et FTSE : 0,85) ; entre les deux familles, 0,34.
+- **H2, les données manquantes bornent l'univers : confirmée** pour la version de BRVM Analytics, qui demande les créances clients : 21,4 sociétés admises non évaluables en moyenne contre 2,9 non conformes. Pour S&P 2026, qui ne les demande pas : 13,0 contre 8,9.
+- **H3, le dénominateur change le classement : confirmée.** Corrélation de rang moyenne de 0,68 entre le ratio de dette sur capitalisation et sur total de l'actif (12 titres en moyenne, 30 revues).
+- **H4 et H5, performance : non testables dans l'analyse principale** (la version de l'application n'atteint jamais 5 titres). Robustesse à 3 titres (54 mois) : rapport des variances 4,6 (p de Holm 0,010 : H4 confirmée), écart de +4,1 points par an, intervalle de -15 à +31 (H5 non rejetée). Exploratoire, méthode retenue S&P 2026 dans l'analyse principale (5 titres dès septembre 2022, 51 mois, 6,5 titres en moyenne) : 19,3 % par an contre 29,9 % pour le marché, volatilité 23,6 % contre 15,5 % ; ni le rapport des variances (2,3 ; p de Holm 0,066) ni l'écart (-7,2 points par an ; p 0,39) ne sont significatifs à 5 %.
+- **H6, construction contre standard : rejetée** (3 titres : 4,4 points d'écart-type entre standards, 1,8 entre pondérations ; 6,1 contre 3,2 avec des bilans de 36 mois).
+- **H7, capitalisation moyenne et rotation : non concluante.** La capitalisation du jour fait tourner l'indice davantage (54 % par an contre 42 % à 36 mois, 3 titres), sans baisse régulière de 12 à 36 mois.
+- **Fréquence de revue** (version de l'application, 3 titres) : rotation de 42 % par an en trimestriel, 25 % en semestriel, 22 % en annuel ; rendements de 29,5 %, 25,2 % et 25,0 % par an, non pris en compte dans le choix. Pour S&P 2026, 23 des 29 entrées et sorties tombent aux revues de mars et de juin.
+- **Taille de l'univers** : S&P 2026 atteint au moins 5 titres à 16 revues sur 30 (4 avant l'OCR), AAOIFI à 16, DJIM 2026 à 15, la règle S&P 2023-2026 à 24 ; la version de l'application et MSCI à aucune.
+- **Fenêtre des bilans et application** : avec des bilans de 36 mois, proches de la règle de l'application (trois derniers exercices, aucun clos depuis plus de trois ans), l'étude retrouve exactement les 11 titres conformes de BRVM Analytics au 30/09/2026 (9 avec des bilans de 24 mois : CFAO et Uniwax n'ont pas de bilan récent lu).
+- **Revenus non conformes** : lus pour 6 sociétés sur 28.
+- **Standards ajoutés (exploratoire)** : Bursa Malaysia retient 8,5 titres en moyenne et au moins 5 à 26 revues sur 30 ; le DJIM d'avant 2023, 5 titres à une seule revue.
 
-Recommandation (critères fixés avant calcul, sans regarder la performance), retenue par l'auteur et appliquée dans BRVM Analytics le 16/12/2026 : **S&P 2026** (version en vigueur du standard qu'il suit déjà : dette et liquidités < 30 % de la capitalisation moyenne sur 36 mois, ratio de créances retiré), avec le tampon de S&P, une **revue trimestrielle** et la capitalisation plafonnée à 20 %. Le levier principal reste la lecture des états financiers (OCR des rapports scannés, trésorerie et créances).
+Méthode retenue (critères fixés avant calcul, sans regarder la performance), validée par l'auteur et appliquée dans BRVM Analytics le 16/12/2026 : **S&P 2026** (dette et liquidités < 30 % de la capitalisation moyenne sur 36 mois, ratio de créances retiré), avec le tampon de S&P, une **revue trimestrielle** et la capitalisation plafonnée à 20 %. La relance sur les données OCR ne change pas ce choix.
 
 ## Reproduire
 
@@ -53,7 +55,7 @@ Depuis la racine du dépôt, avec l'environnement `recherche/.venv` (voir [`../R
 recherche/.venv/Scripts/python.exe recherche/indice_charia/etude.py
 ```
 
-Données : source `brvm_charia` de `recherche/sources.json` (Scraper-BRVM, commit `b6f0806`, données au 15/12/2026), propre à cette étude parce qu'elle lit les postes des états financiers (`data/rapports_societes/chiffres.csv`) ; les autres études gardent la source `brvm`. Durée : environ une minute et demie.
+Données : source `brvm_charia` de `recherche/sources.json` (Scraper-BRVM, commit `c4bb6ac`, avec la lecture OCR des rapports scannés), propre à cette étude parce qu'elle lit les postes des états financiers (`data/rapports_societes/chiffres.csv`) ; les autres études gardent la source `brvm`. Durée : environ une minute et demie.
 
 ## Fichiers
 
@@ -70,4 +72,4 @@ Conventions comme dans les autres études : données lues par `commun/depot.py`,
 
 ## Limites
 
-Univers de 26 à 28 sociétés admises, dont 2 à 10 conformes selon le standard ; historique utile de 4 ans et demi ; nombre d'actions actuel appliqué aux cours passés (écart de moins de 1 % avec la capitalisation officielle depuis 2020) ; titres radiés absents ; liquidités assimilées à des dépôts rémunérés pour AAOIFI. L'indice est un repère calculé sur des données publiques, ni avis ni certification d'un comité charia.
+Univers de 26 à 28 sociétés admises, dont 2 à 14 conformes selon le standard et la date ; historique utile de 4 à 7 ans selon la variante ; postes encore non lus (créances surtout) et chiffres lus par OCR moins sûrs ; nombre d'actions actuel appliqué aux cours passés (écart de moins de 1 % avec la capitalisation officielle depuis 2020) ; titres radiés absents ; liquidités assimilées à des dépôts rémunérés pour AAOIFI. L'indice est un repère calculé sur des données publiques, ni avis ni certification d'un comité charia.

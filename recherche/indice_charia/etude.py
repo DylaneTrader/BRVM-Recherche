@@ -249,6 +249,8 @@ def main() -> None:
             note(f"conformes_dernier_{s}_{age}", int(x["conforme"].iloc[-1]))
             note(f"revues_5plus_{s}_{age}", int((x["conforme"] >= 5).sum()))
             note(f"evaluables_moyen_{s}_{age}", float((x["conforme"] + x["non_conforme"]).mean()))
+            note(f"non_evaluables_moyen_{s}_{age}", float(x["non_evaluable"].mean()))
+            note(f"non_conformes_moyen_{s}_{age}", float(x["non_conforme"].mean()))
 
     # --- H1 : accord entre standards ---
     resultats_h1 = {}

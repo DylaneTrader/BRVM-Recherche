@@ -14,8 +14,8 @@
   },
   "brvm_charia": {
     "depot": "DylaneTrader/Scraper-BRVM",
-    "commit": "b6f0806fea5252223d04ecf5e8989107ae60a5cb",
-    "date_donnees": "2026-12-15",
+    "commit": "c4bb6acb540ad81ead8b8859813c86bb4ef5923e",
+    "date_donnees": "2026-12-16",
     "contenu": "Source propre à l'étude indice_charia : cours, indices, dividendes, nombre d'actions et flottant, postes des états financiers lus dans les rapports publiés (data/rapports_societes). Les autres études lisent la source brvm.",
     "chemins": [
       "/data/actions/*_historique.csv",
