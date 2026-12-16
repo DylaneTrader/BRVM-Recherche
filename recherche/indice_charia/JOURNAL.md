@@ -8,6 +8,7 @@
 | 2026-12-16 | 4. Code | Code et résultats remis par Claude sans validation de l'auteur | Données : Scraper-BRVM `b6f0806` (source `brvm_charia`, ajoutée sans toucher la source `brvm`) ; H1 confirmée, H2 confirmée, H3 non concluante, H4 et H5 non testables dans l'analyse principale (robustesse à 3 titres : H4 confirmée, H5 non rejetée), H6 rejetée (confirmée de justesse à 36 mois), H7 non concluante |
 
 | 2026-12-16 | 5. Relecture | L'auteur demande les filtres exacts et joint un tableau de quatre méthodologies (FTSE, DJIMI, S&P, Bursa Malaysia) | Filtres détaillés dans le README avec leur source ; ajout exploratoire, hors hypothèses, de DJIM avant mars 2023 et de Bursa Malaysia |
+| 2026-12-16 | 5. Relecture | L'auteur retient S&P 2026 pour BRVM Analytics et demande l'article | Indice de BRVM Analytics passé à S&P 2026 avec tampon, revue trimestrielle, capitalisation plafonnée à 20 % (brvm-app 766e70d) ; article Word en brouillon, hors du dépôt |
 
 ## Écarts au plan
 
@@ -15,4 +16,4 @@
 - Avec 5 titres ou moins, le plafond de 20 % impose des parts égales : les variantes plafonnées (10 %, 20 %, flottant) et les parts égales coïncident ; seule la capitalisation sans plafond diffère.
 - La robustesse « capitalisation officielle » donne les mêmes listes que la capitalisation calculée (écart de moins de 1 %).
 - Ajout exploratoire, après les résultats : répartition des changements de liste par mois de revue, pour justifier la fréquence.
-- Article non rédigé : en attente de la relecture des résultats par l'auteur et de la lecture par OCR des rapports scannés (Scraper-BRVM), qui peut élargir l'univers et demande de relancer `etude.py` sur un nouveau commit.
+- Article en brouillon local (`article.py`, hors du dépôt). La lecture par OCR des rapports scannés (Scraper-BRVM) peut élargir l'univers et demandera de relancer `etude.py` sur un nouveau commit, puis l'article.

@@ -476,6 +476,31 @@ def main() -> None:
                            "nom": D.societes()["nom"].get(t, t), "poids": float(x)} for t, x in w.items()]
     ecrire(pd.DataFrame(compo), "t12_compositions")
 
+    # --- chiffres complémentaires cités dans l'article ---
+    for f in ("T", "S", "A"):
+        x = ligne(3, 24, f"freq_{f}")
+        for k in ("rotation_an", "rendement_an", "volatilite", "perte_max", "revues"):
+            note(f"freq_{f}_{k}", x[k])
+    for nom in ("std_SP26", "sp26_tampon", "sp26_partiel", "partiel", "pond_cap_None", "strict"):
+        x = ligne(3, 24, nom)
+        if pd.notna(x["debut"]):
+            for k in ("rotation_an", "titres_moyen", "rendement_an", "volatilite", "n_effectif", "poids_max", "debut"):
+                note(f"var_{nom}_{k}", x[k])
+    v26 = Variante("x", standard="SP26")
+    l26 = [set(Me.evaluer(d, v26).query("statut == 'conforme'")["ticker"]) for d in revues]
+    chg = pd.Series([len(a ^ b) for a, b in zip(l26[:-1], l26[1:])], index=[d.month for d in revues[1:]])
+    par_mois = chg.groupby(level=0).sum()
+    note("sp26_changements_total", int(par_mois.sum()))
+    note("sp26_changements_mars_juin", int(par_mois.get(3, 0) + par_mois.get(6, 0)))
+    note("sp26_part_mars_juin", float((par_mois.get(3, 0) + par_mois.get(6, 0)) / par_mois.sum()))
+    tj = pd.read_csv(SORTIE / "t2_jaccard_24.csv")
+    for _, x in tj.iterrows():
+        note(f"jaccard_{x['a']}_{x['b']}", x["jaccard"])
+    capi, actif = {"SP23", "SP23_app", "SP_2023_2026", "SP26", "DJIM26", "AAOIFI"}, {"MSCI", "FTSE"}
+    croise = tj[(tj["a"].isin(capi) & tj["b"].isin(actif)) | (tj["a"].isin(actif) & tj["b"].isin(capi))]
+    note("jaccard_croise_moyen", float(croise["jaccard"].mean()))
+    note("seances_n", len(D.seances()))
+
     # --- standards ajoutés après les résultats (exploratoire) : DJIM avant mars 2023, Bursa Malaysia ---
     expl = []
     for s in Me.EXPLORATOIRES:

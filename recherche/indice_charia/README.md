@@ -4,7 +4,7 @@ Sur la BRVM, à quel point l'univers conforme et le comportement d'un indice cha
 
 Origine : l'indice BRVM Charia indicatif de BRVM Analytics (16/12/2026), construit sur les seuils S&P d'avant septembre 2023. L'étude réécrit tout (aucun code de l'application) et compare 8 standards et une quarantaine de variantes, sans choisir de variante sur sa performance.
 
-État : **phase 4 (calculs) terminée, en attente de relecture** ; phases 1 à 4 faites par Claude le 16/12/2026 sans validation intermédiaire de l'auteur, à sa demande. Hypothèses figées avant tout calcul (empreinte dans [`JOURNAL.md`](JOURNAL.md)). L'article reste à rédiger.
+État : **phase 4 (calculs) terminée, en attente de relecture** ; phases 1 à 4 faites par Claude le 16/12/2026 sans validation intermédiaire de l'auteur, à sa demande. Hypothèses figées avant tout calcul (empreinte dans [`JOURNAL.md`](JOURNAL.md)). L'article est en brouillon, hors du dépôt, en attente de relecture.
 
 ## Standards comparés (textes vérifiés le 16/12/2026)
 
@@ -43,7 +43,7 @@ Analyse principale : bilan de moins de 24 mois, au moins 5 titres conformes. Rob
 - **Revenus non conformes** : lus pour 4 sociétés sur 28 seulement ; le test des 5 % ne peut presque jamais s'appliquer.
 - **Composition au 30/09/2026** : S&P 2026 et DJIM 2026 retiennent Servair, Orange CI, Tractafric, Sonatel et Total Sénégal ; AAOIFI 8 titres ; la méthode actuelle de BRVM Analytics 4 titres avec des bilans de moins de 24 mois.
 
-Recommandation (critères fixés avant calcul, sans regarder la performance) : passer l'indice de BRVM Analytics à **S&P 2026** (version en vigueur du standard qu'il suit déjà : dette et liquidités < 30 % de la capitalisation moyenne sur 36 mois, ratio de créances retiré), avec le tampon de S&P, une **revue trimestrielle** et la capitalisation plafonnée à 20 %. Le levier principal reste la lecture des états financiers (OCR des rapports scannés, trésorerie et créances).
+Recommandation (critères fixés avant calcul, sans regarder la performance), retenue par l'auteur et appliquée dans BRVM Analytics le 16/12/2026 : **S&P 2026** (version en vigueur du standard qu'il suit déjà : dette et liquidités < 30 % de la capitalisation moyenne sur 36 mois, ratio de créances retiré), avec le tampon de S&P, une **revue trimestrielle** et la capitalisation plafonnée à 20 %. Le levier principal reste la lecture des états financiers (OCR des rapports scannés, trésorerie et créances).
 
 ## Reproduire
 
