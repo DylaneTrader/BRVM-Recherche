@@ -8,18 +8,26 @@ Origine : l'indice BRVM Charia indicatif de BRVM Analytics (16/12/2026), constru
 
 ## Standards comparés (textes vérifiés le 16/12/2026)
 
-| Code | Standard | Dénominateur | Ratios |
-|---|---|---|---|
-| SP23 | S&P Shariah avant le 18/09/2023 | capitalisation moyenne 36 mois | dette < 33 %, liquidités < 33 %, créances < 49 % |
-| SP23_app | idem, lecture de BRVM Analytics | idem | dette < 33 %, liquidités < 33 %, créances + liquidités < 49 % |
-| SP_2023_2026 | S&P Shariah du 18/09/2023 au 20/09/2026 | idem | dette < 33 % |
-| SP26 | S&P Shariah depuis le 21/09/2026 | idem | dette < 30 %, liquidités < 30 % |
-| DJIM26 | Dow Jones Islamic Market depuis le 21/09/2026 | capitalisation moyenne 24 mois | dette < 30 %, liquidités < 30 % |
-| MSCI | MSCI Islamic Index Series | total de l'actif | dette, liquidités, créances + liquidités < 33,33 % |
-| FTSE | FTSE Yasaar Global Equity Shariah | total de l'actif | dette < 33,333 %, liquidités < 33,333 %, créances + liquidités < 50 % |
-| AAOIFI | Norme charia n° 21 (2004) | capitalisation à la date de revue | dette < 30 %, dépôts rémunérés < 30 % |
+Filtre d'activités commun : banques et holdings bancaires, crédit-bail, alcool, tabac, jeux de hasard exclus (`activites.csv`). Seuils stricts (un ratio égal au seuil échoue).
 
-Tous : activités exclues (banques, crédit-bail, alcool, tabac, jeux), revenus non conformes < 5 % quand ils sont lus. Sources : méthodologie S&P Shariah Indices et annonces S&P DJI du 04/08/2023 et du 20/08/2026 ; MSCI Islamic Index Series Methodology (30/10/2024) ; FTSE Yasaar Ground Rules ; AAOIFI Shari'a Standard No. 21.
+| Code | Standard et période de validité | Dénominateur | Dette | Liquidités | Créances | Source |
+|---|---|---|---|---|---|---|
+| SP23 | S&P Shariah, jusqu'au 17/09/2023 | capitalisation moyenne 36 mois | < 33 % | < 33 % | créances < 49 % | [annonce S&P DJI du 04/08/2023](https://spglobal.com/spdji/en/documents/indexnews/announcements/20230804-1465479/1465479_spshariahindices-8-4-2023.pdf) |
+| SP23_app | idem, lecture de BRVM Analytics | idem | < 33 % | < 33 % | créances + liquidités < 49 % | brvm-app, `quant/charia.py` |
+| SP_2023_2026 | S&P Shariah, du 18/09/2023 au 20/09/2026 | idem | < 33 % | aucun | aucun | annonce du 04/08/2023 |
+| SP26 | S&P Shariah, depuis le 21/09/2026 | idem | < 30 % | < 30 % | aucun | [annonce S&P DJI du 20/08/2026](https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260820-1484595/1484595_sp-shariah-indices-update-20260820.pdf), [méthodologie](https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-shariah-indices.pdf) |
+| DJIM26 | Dow Jones Islamic Market, depuis le 21/09/2026 | capitalisation moyenne 24 mois | < 30 % | < 30 % | aucun | [annonce S&P DJI du 20/08/2026](https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260820-1484596/1484596_djim-indices-update-20260820.pdf) |
+| MSCI | MSCI Islamic Index Series | total de l'actif | < 33,33 % | < 33,33 % | créances + liquidités < 33,33 % | [méthodologie du 30/10/2024](https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20241030.pdf) |
+| FTSE | FTSE Yasaar Global Equity Shariah | total de l'actif | < 33,333 % | < 33,333 % | créances + liquidités < 50 % | [ground rules](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf) |
+| AAOIFI | Norme charia n° 21 (20/05/2004) | capitalisation à la date de revue | < 30 % | dépôts rémunérés < 30 % | aucun | [norme n° 21](https://documents.pse.com.ph/wp-content/uploads/sites/15/2021/04/AAOIFI-Sharia-Standard-No-21-Financial-Paper-1.pdf) |
+| DJIM_2023 | Dow Jones Islamic Market, jusqu'au 16/03/2023 (exploratoire) | capitalisation moyenne 24 mois | < 33 % | < 33 % | créances < 33 % | [méthodologie DJIM, mai 2023, annexe V](https://spglobal.com/spdji/en/documents/methodologies/methodology-dj-islamic-market-indices.pdf) |
+| BURSA | Bursa Malaysia, Conseil charia de la Securities Commission (exploratoire) | total de l'actif | < 33 % | < 33 % | aucun | [Securities Commission Malaysia](https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology) |
+
+Revenus non conformes < 5 % pour tous (S&P depuis 2023 : intérêts compris ; DJIM : hors intérêts non opérationnels ; Bursa : du revenu total du groupe). Proxy de l'étude : revenus financiers / (chiffre d'affaires + revenus financiers), lu pour 4 sociétés sur 28.
+
+Postes : dette = dettes financières (à défaut, part non courante + part courante) + trésorerie passif ; liquidités = trésorerie actif + titres de placement ; créances = créances clients ; bilan publié sur brvm.org à la date de revue, clôturé depuis moins de 24 mois ; capitalisation = cours x nombre d'actions actuel, moyenne sur au moins 120 séances. Tampons (S&P : 2 points et 3 revues ; MSCI : 30 % à l'entrée, 33,33 % pour rester ; FTSE : bande de 31,667 % à 35 %) testés en variantes, pas dans l'analyse principale.
+
+DJIM_2023 et BURSA ont été ajoutés après les résultats, à la relecture de l'auteur : ils sont hors des hypothèses (`sortie/t13_standards_exploratoires.csv`). Bursa Malaysia garde au moins 5 titres conformes à 21 revues sur 30 (S&P 2026 : 4), avec 6 titres au 30/09/2026.
 
 ## Résultats (données du 15/12/2026, revues trimestrielles de mars 2019 à septembre 2026)
 

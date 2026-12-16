@@ -454,9 +454,15 @@
  "revenus_admis_n": 28,
  "revenus_median": 0.000490983740315787,
  "revenus_max": 0.005789979469706897,
+ "expl_conformes_moyen_DJIM_2023": 1.7333333333333334,
+ "expl_conformes_dernier_DJIM_2023": 4,
+ "expl_revues_5plus_DJIM_2023": 0,
+ "expl_conformes_moyen_BURSA": 4.9,
+ "expl_conformes_dernier_BURSA": 6,
+ "expl_revues_5plus_BURSA": 21,
  "seuil_revenus": 0.05,
  "n_bootstrap": 9999,
  "bloc_moyen": 3,
  "variantes_n": 43,
- "n_chiffres": 460
+ "n_chiffres": 466
 }

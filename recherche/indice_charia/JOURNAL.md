@@ -7,6 +7,8 @@
 | 2026-12-16 | 3. Hypothèses | Figées par Claude sans validation de l'auteur, avant tout calcul de ratio, de liste ou de rendement | Empreinte SHA-256 du fichier : 3b6e74e3dc66b05a5cac0a1e8dd927f1f3a8573ae97169bdfba9b403d7215640 ; 7 hypothèses, 2 tests (Holm) |
 | 2026-12-16 | 4. Code | Code et résultats remis par Claude sans validation de l'auteur | Données : Scraper-BRVM `b6f0806` (source `brvm_charia`, ajoutée sans toucher la source `brvm`) ; H1 confirmée, H2 confirmée, H3 non concluante, H4 et H5 non testables dans l'analyse principale (robustesse à 3 titres : H4 confirmée, H5 non rejetée), H6 rejetée (confirmée de justesse à 36 mois), H7 non concluante |
 
+| 2026-12-16 | 5. Relecture | L'auteur demande les filtres exacts et joint un tableau de quatre méthodologies (FTSE, DJIMI, S&P, Bursa Malaysia) | Filtres détaillés dans le README avec leur source ; ajout exploratoire, hors hypothèses, de DJIM avant mars 2023 et de Bursa Malaysia |
+
 ## Écarts au plan
 
 - La variante de base (méthode de BRVM Analytics) n'atteint jamais 5 titres conformes avec des bilans de moins de 24 mois : H4, H5, H6 et H7 se lisent dans la robustesse prévue à 3 titres, signalée comme telle.

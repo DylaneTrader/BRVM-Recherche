@@ -56,6 +56,14 @@ STANDARDS = {
     "AAOIFI": Standard("AAOIFI", "AAOIFI, norme n° 21", "cap", (("dette", .30), ("liquidites", .30))),
 }
 ORDRE = list(STANDARDS)
+# Ajoutés après les résultats, à la relecture de l'auteur (16/12/2026) : exploratoires, hors des hypothèses
+STANDARDS.update({
+    "DJIM_2023": Standard("DJIM_2023", "Dow Jones Islamic Market avant mars 2023", "cm24",
+                          (("dette", .33), ("liquidites", .33), ("creances", .33))),
+    "BURSA": Standard("BURSA", "Bursa Malaysia (Conseil charia de la SC)", "actif",
+                      (("dette", .33), ("liquidites", .33))),
+})
+EXPLORATOIRES = ["DJIM_2023", "BURSA"]
 
 
 @dataclass(frozen=True)

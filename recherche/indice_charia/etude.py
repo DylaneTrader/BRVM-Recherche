@@ -476,6 +476,23 @@ def main() -> None:
                            "nom": D.societes()["nom"].get(t, t), "poids": float(x)} for t, x in w.items()]
     ecrire(pd.DataFrame(compo), "t12_compositions")
 
+    # --- standards ajoutés après les résultats (exploratoire) : DJIM avant mars 2023, Bursa Malaysia ---
+    expl = []
+    for s in Me.EXPLORATOIRES:
+        v = Variante(s, standard=s)
+        lst = {d: set(Me.evaluer(d, v).query("statut == 'conforme'")["ticker"]) for d in revues}
+        n = [len(lst[d]) for d in revues]
+        ligne_e = {"standard": s, "conformes_moyen": float(np.mean(n)), "conformes_dernier": n[-1],
+                   "revues_5plus": int(sum(x >= 5 for x in n)), "liste_derniere": ", ".join(sorted(lst[revues[-1]]))}
+        for o in Me.ORDRE:
+            js = [jaccard(lst[d], listes[(24, o, d)]) for d in revues if lst[d] and listes[(24, o, d)]]
+            ligne_e[f"jaccard_{o}"] = float(np.mean(js)) if js else np.nan
+        expl.append(ligne_e)
+        note(f"expl_conformes_moyen_{s}", ligne_e["conformes_moyen"])
+        note(f"expl_conformes_dernier_{s}", ligne_e["conformes_dernier"])
+        note(f"expl_revues_5plus_{s}", ligne_e["revues_5plus"])
+    ecrire(pd.DataFrame(expl), "t13_standards_exploratoires")
+
     # --- paramètres figés et contrôle ---
     note("seuil_revenus", Me.SEUIL_REVENUS)
     note("n_bootstrap", N_BOOT)
