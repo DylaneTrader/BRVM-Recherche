@@ -1,0 +1,50 @@
+ticker,activite,statut,motif
+ABJC.ci,Restauration aérienne et collective,admis,Avitaillement des compagnies aériennes : la part éventuelle de boissons alcoolisées n'est pas publiée (exclu dans la variante « activités strictes »)
+BBGC.ci,Banque,exclu,Services financiers conventionnels (intérêts)
+BICB.bj,Banque,exclu,Services financiers conventionnels (intérêts)
+BICC.ci,Banque,exclu,Services financiers conventionnels (intérêts)
+BNBC.ci,Distribution de matériaux et quincaillerie,admis,
+BOABF.bf,Banque,exclu,Services financiers conventionnels (intérêts)
+BOAB.bj,Banque,exclu,Services financiers conventionnels (intérêts)
+BOAC.ci,Banque,exclu,Services financiers conventionnels (intérêts)
+BOAM.ml,Banque,exclu,Services financiers conventionnels (intérêts)
+BOAN.ne,Banque,exclu,Services financiers conventionnels (intérêts)
+BOAS.sn,Banque,exclu,Services financiers conventionnels (intérêts)
+CABC.ci,Fabrication de câbles électriques,admis,
+CBIBF.bf,Banque,exclu,Services financiers conventionnels (intérêts)
+CFAC.ci,Distribution automobile,admis,
+CIEC.ci,Production et distribution d'électricité,admis,
+ECOC.ci,Banque,exclu,Services financiers conventionnels (intérêts)
+ETIT.tg,Holding bancaire,exclu,Services financiers conventionnels (intérêts)
+FTSC.ci,Fabrication d'emballages en fibres,admis,
+LNBB.bj,Loterie et jeux de hasard,exclu,Jeux de hasard
+NEIC.ci,Édition et librairie,admis,
+NSBC.ci,Banque,exclu,Services financiers conventionnels (intérêts)
+NTLC.ci,Agroalimentaire,admis,
+ONTBF.bf,Télécommunications,admis,
+ORAC.ci,Télécommunications,admis,
+ORGT.tg,Holding bancaire,exclu,Services financiers conventionnels (intérêts)
+PALC.ci,Huile de palme,admis,
+PRSC.ci,Distribution automobile et d'engins,admis,
+SAFC.ci,Crédit-bail et crédit automobile,exclu,Services financiers conventionnels (intérêts)
+SCRC.ci,Sucre,admis,
+SDCC.ci,Distribution d'eau,admis,
+SDSC.ci,Transport et logistique,admis,
+SEMC.ci,Emballages métalliques,admis,
+SGBC.ci,Banque,exclu,Services financiers conventionnels (intérêts)
+SHEC.ci,Distribution de carburants et lubrifiants,admis,
+SIBC.ci,Banque,exclu,Services financiers conventionnels (intérêts)
+SICC.ci,Agroalimentaire (coco râpé),admis,
+SIVC.ci,Gaz industriels et médicaux,admis,
+SLBC.ci,Brasserie et boissons,exclu,Boissons alcoolisées
+SMBC.ci,Bitume,admis,
+SNTS.sn,Télécommunications,admis,
+SOGC.ci,Caoutchouc et huile de palme,admis,
+SPHC.ci,Caoutchouc naturel,admis,
+STAC.ci,Travaux publics et génie civil,admis,
+STBC.ci,Tabac,exclu,Tabac
+SVOC.ci,Transport et logistique,admis,
+TTLC.ci,Distribution de carburants,admis,
+TTLS.sn,Distribution de carburants,admis,
+UNLC.ci,Produits d'hygiène et alimentaires,admis,
+UNXC.ci,Textile,admis,

@@ -11,5 +11,20 @@
       "/data/Composition_flottante.xlsx",
       "/data/sources_conformite.json"
     ]
+  },
+  "brvm_charia": {
+    "depot": "DylaneTrader/Scraper-BRVM",
+    "commit": "b6f0806fea5252223d04ecf5e8989107ae60a5cb",
+    "date_donnees": "2026-12-15",
+    "contenu": "Source propre à l'étude indice_charia : cours, indices, dividendes, nombre d'actions et flottant, postes des états financiers lus dans les rapports publiés (data/rapports_societes). Les autres études lisent la source brvm.",
+    "chemins": [
+      "/data/actions/*_historique.csv",
+      "/data/indices/*_historique.csv",
+      "/data/dividendes/dividendes.csv",
+      "/data/Composition_flottante.xlsx",
+      "/data/societes/*_societe.json",
+      "/data/rapports_societes/chiffres.csv",
+      "/data/rapports_societes/documents.csv"
+    ]
   }
 }
