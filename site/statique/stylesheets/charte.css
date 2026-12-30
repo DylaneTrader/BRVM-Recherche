@@ -1,0 +1,93 @@
+/* Charte commune avec BRVM Analytics, FinanceMatrix et l'ancienne page Fear & Greed :
+   bleu marine royal, accent corail, neutres froids, police à empattements. */
+:root {
+  --bleu-100: #F2F5FF; --bleu-200: #B9CCFE; --bleu-300: #7EA7F9; --bleu-400: #4284EB;
+  --bleu-500: #0C64CF; --bleu-600: #0456A4; --bleu-700: #01467A; --bleu-800: #003250;
+  --bleu-900: #001A26; --corail: #EF5C4B; --gris-700: #686D71;
+  --md-text-font-family: Cambria, Georgia, "Times New Roman", serif;
+  --md-code-font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--bleu-900);
+  --md-primary-fg-color--light: var(--bleu-700);
+  --md-primary-fg-color--dark: #00121B;
+  --md-primary-bg-color: #fff;
+  --md-accent-fg-color: var(--corail);
+  --md-typeset-a-color: var(--bleu-500);
+  --md-default-bg-color: #FAFAFC;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--bleu-900);
+  --md-primary-fg-color--light: var(--bleu-700);
+  --md-primary-fg-color--dark: #00121B;
+  --md-accent-fg-color: var(--corail);
+  --md-typeset-a-color: var(--bleu-300);
+  --md-default-bg-color: #00121B;
+  --md-default-fg-color--light: var(--bleu-200);
+  --md-hue: 205;
+}
+
+body, input { font-family: var(--md-text-font-family); }
+.md-typeset { font-size: .86rem; line-height: 1.65; }
+.md-typeset h1 { font-weight: 700; color: var(--md-default-fg-color); letter-spacing: -.01em; }
+.md-typeset h2 { font-weight: 700; }
+.md-tabs { background-color: var(--bleu-800); }
+.md-header { box-shadow: none; border-bottom: 1px solid var(--bleu-700); }
+
+/* Étiquettes d'état et de thème */
+.etat, .theme-etiquette {
+  display: inline-block; font-size: .68rem; font-weight: 700; padding: .15em .7em;
+  border-radius: 1em; letter-spacing: .02em; vertical-align: middle;
+}
+.etat-publiee { background: #2fb886; color: #fff; }
+.etat-relecture { background: #f2ad3a; color: #001A26; }
+.theme-etiquette { background: var(--bleu-100); color: var(--bleu-700); font-weight: 600; }
+[data-md-color-scheme="slate"] .theme-etiquette { background: var(--bleu-800); color: var(--bleu-200); }
+.entete-etude { margin-top: -.6em; }
+
+/* Cartes */
+.md-typeset .grid.cards > ul > li { border-radius: 10px; }
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--bleu-300); }
+
+/* Accueil */
+.accueil-hero {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; align-items: center;
+  background: radial-gradient(900px 420px at 10% -20%, var(--bleu-700) 0%, transparent 60%),
+              linear-gradient(160deg, var(--bleu-900) 0%, var(--bleu-800) 100%);
+  color: #fff; border-radius: 14px; padding: 2rem 2.2rem; margin: 0 0 2rem;
+}
+@media (max-width: 960px) { .accueil-hero { grid-template-columns: minmax(0, 1fr); padding: 1.4rem; } }
+.md-typeset .accueil-hero h1 { color: #fff; margin: 0 0 .6rem; font-size: 2.2rem; }
+.md-typeset .accueil-hero p { color: var(--bleu-100); }
+.md-typeset .accueil-hero strong { color: #fff; }
+.md-typeset .accueil-hero .md-button { color: #fff; border-color: var(--bleu-300); }
+.md-typeset .accueil-hero .md-button--primary { background: var(--bleu-500); border-color: var(--bleu-500); }
+.md-typeset .accueil-hero .md-button:hover { background: var(--bleu-600); border-color: var(--bleu-600); }
+
+.indice-jour {
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--bleu-700); border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+}
+.md-typeset .indice-jour .surtitre {
+  text-transform: uppercase; letter-spacing: .1em; font-size: .62rem; color: var(--bleu-300); margin: 0 0 .4rem;
+}
+.md-typeset .indice-valeur { display: flex; align-items: baseline; gap: .8rem; margin: 0; }
+.indice-valeur .score { font-size: 3.4rem; font-weight: 700; line-height: 1; color: #fff; }
+.indice-valeur .zone { font-size: 1.15rem; font-weight: 700; color: var(--zone); }
+.piste-indice {
+  height: 10px; border-radius: 5px; margin: .8rem 0 .3rem; position: relative;
+  background: linear-gradient(90deg, #e85d5d 0%, #f28c3c 30%, #f2ad3a 50%, #7fdcb5 70%, #2fb886 100%);
+}
+.piste-indice i {
+  display: block; height: 100%; border-right: 3px solid #fff; box-sizing: border-box;
+  background: transparent;
+}
+.md-typeset .indice-jour .graduation {
+  display: flex; justify-content: space-between; font-size: .62rem; color: var(--bleu-200); margin: 0 0 .8rem;
+}
+
+/* Figures */
+.md-typeset figure img { border-radius: 8px; border: 1px solid var(--md-default-fg-color--lightest); background: #fff; }
+.md-typeset figcaption { font-style: italic; max-width: none; }

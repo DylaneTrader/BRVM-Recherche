@@ -1,0 +1,63 @@
+# Configuration de base du site. `construire.py` y ajoute la navigation (fichier _mkdocs.yml).
+site_name: BRVM Recherche
+site_url: https://dylanetrader.github.io/BRVM-Recherche/
+site_description: Études quantitatives sur la Bourse Régionale des Valeurs Mobilières, calculs reproductibles.
+site_author: Dylane NDOUDY-BAMOUENIZO
+repo_url: https://github.com/DylaneTrader/BRVM-Recherche
+repo_name: DylaneTrader/BRVM-Recherche
+edit_uri: ""
+
+theme:
+  name: material
+  language: fr
+  font: false
+  favicon: assets/logo.svg
+  logo: assets/logo.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Passer en mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Passer en mode clair
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - toc.follow
+
+plugins:
+  - search:
+      lang: fr
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+
+extra_css:
+  - stylesheets/charte.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/DylaneTrader
+      name: GitHub

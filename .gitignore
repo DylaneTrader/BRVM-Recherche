@@ -25,3 +25,10 @@ recherche/*/brouillon/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Site : pages générées et sortie de construction
+site/_docs/
+site/_construit/
+site/_indice/
+site/_mkdocs.yml
+site/.venv/

@@ -7,6 +7,7 @@ ne collecte rien : il lit, à un commit figé, les données du dépôt `DylaneTr
   backtest naïf, ratios réglementaires, Black-Litterman, détachement du dividende, indice charia), le code partagé (`recherche/commun/`) et la source des données
   (`recherche/sources.json`). Voir [recherche/README.md](recherche/README.md).
 - `.claude/skills/recherche-brvm/` : la procédure en cinq phases suivie par chaque étude.
+- `site/` : le site des études, publié sur GitHub Pages (https://dylanetrader.github.io/BRVM-Recherche/). Voir [site/README.md](site/README.md).
 
 ## Installer
 
