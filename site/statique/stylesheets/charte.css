@@ -91,3 +91,11 @@ body, input { font-family: var(--md-text-font-family); }
 /* Figures */
 .md-typeset figure img { border-radius: 8px; border: 1px solid var(--md-default-fg-color--lightest); background: #fff; }
 .md-typeset figcaption { font-style: italic; max-width: none; }
+
+/* Pleine largeur : le contenu occupe tout l'écran au lieu d'une colonne centrée */
+.md-grid { max-width: none; }
+.md-main__inner, .md-header__inner, .md-tabs__list, .md-footer-meta__inner, .md-footer__inner {
+  padding-left: 1.2rem; padding-right: 1.2rem;
+}
+.md-content { max-width: none; }
+.md-typeset table:not([class]) { display: table; width: 100%; }
