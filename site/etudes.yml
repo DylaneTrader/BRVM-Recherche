@@ -1,0 +1,236 @@
+# Registre des études publiées sur le site.
+#
+# Pour publier les résultats d'une étude après relecture : passer `publiee` à true.
+# Tant qu'une étude n'est pas publiée, sa page montre la question, la méthode, les données et
+# l'avancement, mais ni résultats ni figures.
+#
+# Les nombres des résultats sont lus dans recherche/<dossier>/sortie/chiffres.json :
+# {cle} ou {cle:format}. Formats : int, f1, f2, f3, pct0, pct1 (pourcentage), spct0, spct1
+# (pourcentage signé), pts (points de pourcentage, signé), date (AAAA-MM-JJ vers JJ/MM/AAAA).
+# Une clé absente fait échouer la construction, comme dans les articles.
+
+themes:
+  - code: sentiment
+    titre: Sentiment et régimes de marché
+    description: Mesurer l'humeur du marché et ses phases de hausse et de baisse.
+  - code: liquidite
+    titre: Liquidité et microstructure
+    description: Quand et comment les titres s'échangent, et ce que cela fait aux cours.
+  - code: portefeuille
+    titre: Gestion de portefeuille
+    description: Construire, simuler et évaluer des portefeuilles d'actions de la BRVM.
+  - code: reglementation
+    titre: Réglementation et risque des FCP
+    description: Les règles qui encadrent les fonds et le risque de les franchir.
+
+etudes:
+  - slug: fear-greed
+    dossier: fear_greed
+    theme: sentiment
+    publiee: true
+    titre: Indice Fear & Greed de la BRVM
+    question: >-
+      Peut-on construire un indice de sentiment, de 0 (peur extrême) à 100 (cupidité extrême),
+      pour un marché frontière peu liquide, et ce score dit-il quelque chose des séances qui suivent ?
+    methode: >-
+      Cinq composantes calculées chaque séance (momentum, participation, force des titres, demande
+      et volatilité baissière), regroupées en trois piliers et lissées. La validation compare le score
+      à des mesures indépendantes du stress du marché, puis aux rendements futurs du BRVM Composite
+      dividendes réinvestis, avec des tests de robustesse à l'illiquidité et aux dividendes.
+    avancement_fixe:
+      - ["2026", "Article", "Article remis au Prix de la Recherche des 30 ans de la BRVM"]
+    article:
+      pdf: recherche/fear_greed/Fear_Greed_BRVM.pdf
+      word: recherche/fear_greed/Fear_Greed_BRVM.docx
+    resultats:
+      - "Période étudiée : du {date_debut} au {date_fin}, soit {n_seances:int} séances."
+      - "Score à la fin de la période étudiée : {v2_dernier:f1}, en zone « {v2_dernier_zone} »."
+      - >-
+        Après un score en cupidité extrême, le BRVM Composite fait en moyenne {h2_60_4_ecart:pts}
+        points de plus sur 60 séances qu'après un score neutre (t = {h2_60_4_t:f1}).
+    figures:
+      - [f4_score_v2.png, "Le score Fear & Greed depuis 2008"]
+      - [f9_h2_rendements_futurs.png, "Rendements futurs selon la zone du score"]
+    note_donnees: >-
+      Les chiffres de l'étude sont arrêtés à la date de l'article. L'indice du jour, lui, est
+      recalculé chaque séance.
+
+  - slug: regime-marche
+    dossier: regime_marche
+    theme: sentiment
+    publiee: false
+    titre: Régime de marché
+    question: >-
+      La méthode de régime de BRVM Analytics (six états définis par le cours, la moyenne mobile à
+      50 séances et celle à 200 séances, filtrés, et la participation des titres) sépare-t-elle ce
+      qui suit sur la BRVM, et retrouve-t-elle les phases des méthodes de référence ?
+    methode: >-
+      Méthode de l'application réécrite à l'identique, comparée à la datation de Pagan et Sossounov
+      et à un modèle de Markov à deux états. Rendements futurs testés par bootstrap sous trois modèles
+      nuls, erreurs de Newey-West, 9 tests avec correction de Holm. Hypothèses figées avant tout calcul.
+    resultats:
+      - >-
+        Les deux régimes extrêmes séparent les rendements des 60 séances suivantes de
+        {obs_d60_tout:pts} points (t = {h1_hac_t_60:f1}).
+      - "Concordance avec la datation de Pagan et Sossounov : {h3a_concordance:pct0} des mois."
+      - >-
+        Le modèle de Markov à deux états n'en retrouve que {h3b_concordance:pct0} : il isole la
+        volatilité plutôt que les phases du marché.
+    figures:
+      - [f1_regimes.png, "Les régimes du BRVM Composite"]
+      - [f2_rendements_par_regime.png, "Rendements futurs par régime"]
+
+  - slug: saisonnalite-volumes
+    dossier: saisonnalite_volumes
+    theme: liquidite
+    publiee: false
+    titre: Saisonnalité des volumes échangés
+    question: >-
+      Les volumes de la BRVM suivent-ils un calendrier ? Effets du jour de la semaine, de la saison
+      des dividendes, du Ramadan et de la fin d'année sur l'activité d'échange, de 2014 à 2026.
+    methode: >-
+      Valeur échangée du marché en logarithme et rotation par titre dans un panel à effets fixes
+      titre-année, erreurs de Newey-West et de Driscoll-Kraay, 8 tests avec correction de Holm.
+      Mesures robustes aux transactions de blocs. Hypothèses figées avant tout calcul.
+    resultats:
+      - "Lundi : valeur échangée du marché {M1_lun_ecart:spct1} par rapport au mercredi."
+      - "Du 16 au 31 décembre : {M1_findec_ecart:spct0} de valeur échangée, à l'inverse du creux attendu."
+      - "Ramadan : {M1_ramadan_ecart:spct1}, sans effet significatif."
+    figures:
+      - [f2_calendrier.png, "Effets du calendrier sur la valeur échangée"]
+      - [f4_mois.png, "Activité par mois"]
+
+  - slug: detachement-dividende
+    dossier: detachement_dividende
+    theme: liquidite
+    publiee: false
+    titre: Cours autour du détachement du dividende
+    question: >-
+      De combien le cours d'une action de la BRVM baisse-t-il, rapporté au dividende, le jour du
+      détachement ? La baisse se fait-elle en une séance ou s'étale-t-elle, sous l'effet de la limite
+      de variation de 7,5 % et des séances sans échange ?
+    methode: >-
+      Étude d'événements sur les détachements de 2016 à 2026, rapport de baisse ajusté d'un marché
+      reconstitué hors titre étudié, erreurs groupées par semaine, 6 hypothèses avec correction de
+      Holm. Hypothèses figées avant tout calcul.
+    resultats:
+      - >-
+        Le jour du détachement, le cours baisse de {pdr_tous_0:f2} fois le dividende net, ajusté du
+        marché (intervalle à 95 % : {pdr_tous_0_bas:f2} à {pdr_tous_0_haut:f2}), sur {h1_n:int} détachements.
+      - "La baisse continue ensuite : {pdr_tous_5:f2} fois le dividende à 5 séances, {pdr_tous_10:f2} à 10 séances."
+    figures:
+      - [f2_profil_rapport.png, "Rapport de baisse séance après séance"]
+      - [f4_trajectoires.png, "Trajectoires des cours autour du détachement"]
+
+  - slug: backtest-naif
+    dossier: backtest_naif
+    theme: portefeuille
+    publiee: false
+    titre: Surestimation des backtests naïfs
+    question: >-
+      De combien un backtest naïf surestime-t-il une stratégie sur la BRVM, et quelle part de l'écart
+      revient à chacune des contraintes du marché ?
+    methode: >-
+      Quatre stratégies simples de 2016 à 2026, un moteur à neuf contraintes (exécution en J+1,
+      séances sans échange, limite de variation, participation au volume, règlement-livraison,
+      frais, dividendes, divisions du nominal, cours aberrants), décomposition de l'écart par la
+      valeur de Shapley sur 512 combinaisons, ratio de Sharpe dégonflé et probabilité de
+      surapprentissage. Hypothèses figées avant tout calcul.
+    resultats:
+      - >-
+        Retournement sur 5 séances : {h1_S4_rend_naif:pct1} par an en simulation naïve contre
+        {h1_S4_rend_reel:pct1} en exécution réaliste, soit {h1_S4_ecart:pts} points d'écart.
+      - "Parts égales : écart de {h1_S1_ecart:pts} points, les dividendes nets dépassant les coûts."
+      - "Meilleure des 18 variantes : ratio de Sharpe dégonflé de {h3_naif_dsr:f2} en simulation naïve."
+    figures:
+      - [f1_courbes.png, "Valeur des stratégies, simulation naïve et réaliste"]
+      - [f2_shapley.png, "Part de chaque contrainte dans l'écart"]
+
+  - slug: black-litterman
+    dossier: black_litterman
+    theme: portefeuille
+    publiee: false
+    titre: Le modèle Black-Litterman sur la BRVM
+    question: >-
+      Une allocation Black-Litterman fait-elle mieux, nette des frais et exécutée de façon réaliste,
+      que les parts égales et que la pondération par la capitalisation, et d'où vient l'écart : de
+      l'a priori, des vues ou de la rotation ?
+    methode: >-
+      Réglages sur 2008-2018, confirmation sur 2019-2026. Covariance rétrécie de Ledoit et Wolf,
+      vues de momentum, moteur d'exécution réaliste commun à toutes les stratégies, test des écarts
+      de ratio de Sharpe par le bootstrap de Ledoit et Wolf, 5 tests avec correction de Holm.
+      Hypothèses figées avant tout calcul.
+    resultats:
+      - >-
+        Ratio de Sharpe net sur {confirmation_EW_mois:int} mois de confirmation : {confirmation_BL-E-M-B_sharpe:f2}
+        pour la stratégie de référence, {confirmation_EW_sharpe:f2} pour les parts égales et
+        {confirmation_CAP_sharpe:f2} pour la capitalisation.
+      - "Face aux parts égales : hypothèse {H1_verdict}. Face à la capitalisation : hypothèse {H2_verdict}."
+      - "Apport des vues de momentum au ratio de Sharpe : hypothèse {H4_verdict}."
+    figures:
+      - [f1_valeur_confirmation.png, "Valeur des stratégies sur la période de confirmation"]
+      - [f6_ecarts_sharpe.png, "Écarts de ratio de Sharpe"]
+
+  - slug: indice-charia
+    dossier: indice_charia
+    theme: portefeuille
+    publiee: false
+    titre: Indice charia de la BRVM
+    question: >-
+      À quel point l'univers conforme et le comportement d'un indice charia dépendent-ils du standard
+      de filtrage (S&P, Dow Jones Islamic Market, MSCI, FTSE Yasaar, AAOIFI) et des choix de
+      construction ? Un indice charia se distingue-t-il du marché ?
+    methode: >-
+      Huit standards et une quarantaine de variantes appliqués aux états financiers publiés, revues
+      trimestrielles de 2019 à 2026, aucune variante choisie sur sa performance, 7 hypothèses
+      figées avant tout calcul.
+    source: brvm_charia
+    resultats:
+      - "Accord entre les listes des standards : indice de Jaccard moyen de {h1_jaccard_moyen:f2}."
+      - >-
+        S&P 2026 : au moins 5 titres conformes à {revues_5plus_SP26_24:int} revues sur {revues_n:int},
+        et {conformes_dernier_SP26_24:int} titres conformes au {revue_derniere:date}.
+      - >-
+        Classement selon le dénominateur (capitalisation ou total de l'actif) : corrélation de rang
+        moyenne de {h3_spearman_moyen:f2}.
+    figures:
+      - [f1_conformes_par_standard.png, "Titres conformes selon le standard"]
+      - [f4_indices.png, "Indices charia et marché"]
+
+  - slug: ratios-reglementaires
+    dossier: ratios_reglementaires
+    theme: reglementation
+    publiee: false
+    titre: Prévision et stress des ratios réglementaires
+    question: >-
+      Quels mouvements de marché et quels flux pourraient faire dépasser chaque ratio réglementaire
+      d'un FCP, avec quelle probabilité, dans quel délai et sur quelles positions ?
+    methode: >-
+      Volet empirique sur un portefeuille actions reconstitué (47 dates trimestrielles de 2015 à
+      2026), simulation historique filtrée et gaussienne, flux de souscriptions et de rachats
+      simulés ; volet théorique sur un FCP à quatre classes d'actifs. 6 tests avec correction de
+      Holm. Hypothèses figées avant tout calcul.
+    resultats:
+      - >-
+        Probabilité moyenne qu'au moins un ratio soit dépassé en 63 séances, prix et flux simulés :
+        {h34_base_P_PF:pct1}.
+      - "Délai médian de régularisation d'un dépassement : {h5_base_mediane:int} séances."
+    figures:
+      - [f3_premier_passage.png, "Délai avant le premier dépassement"]
+      - [f6_marges.png, "Probabilité de dépassement selon la marge"]
+    avertissement: >-
+      Les seuils des ratios viennent de prospectus de FCP visés par l'AMF-UMOA ; ils restent à
+      vérifier sur le texte de l'Instruction n° 66/CREPMF/2021.
+
+outils:
+  - titre: brvm-py
+    description: Paquet Python et API de données ouvertes de la BRVM (cours, indices, dividendes).
+    depot: https://github.com/DylaneTrader/brvm-py
+    page: https://dylanetrader.github.io/brvm-py/
+  - titre: brvm-mcp
+    description: Serveur MCP qui donne à un assistant d'IA les données et les outils de la BRVM.
+    depot: https://github.com/DylaneTrader/brvm-mcp
+    page: https://dylanetrader.github.io/brvm-mcp/
+  - titre: Scraper-BRVM
+    description: Collecte quotidienne des données de marché sur lesquelles reposent les études.
+    depot: https://github.com/DylaneTrader/Scraper-BRVM

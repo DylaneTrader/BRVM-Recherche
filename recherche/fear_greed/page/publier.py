@@ -11,8 +11,8 @@ statique :
 
     python recherche/fear_greed/page/publier.py --sortie site
 
-Le workflow `.github/workflows/fear_greed_page.yml` le lance chaque jour de séance et publie le site
-sur GitHub Pages.
+Le site unique des études (`site/construire.py --indice`, workflow `.github/workflows/site.yml`) le
+lance chaque jour de séance et publie cette page sous `indice/fear-greed/` sur GitHub Pages.
 """
 from __future__ import annotations
 

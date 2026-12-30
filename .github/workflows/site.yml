@@ -1,7 +1,8 @@
-name: Page Fear & Greed
+name: Site BRVM Recherche
 
-# Recalcule l'indice Fear & Greed BRVM sur les données publiques de brvm-py et publie la page
-# sur GitHub Pages. Réglage unique : Settings > Pages > Source : « GitHub Actions ».
+# Construit le site unique des études (MkDocs Material) avec l'indice Fear & Greed du jour, calculé
+# sur les données publiques de brvm-py, et le publie sur GitHub Pages. Remplace fear_greed_page.yml.
+# Réglage unique : Settings > Pages > Source : « GitHub Actions ».
 
 on:
   schedule:
@@ -11,10 +12,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "recherche/fear_greed/indice.py"
-      - "recherche/fear_greed/page/**"
-      - "recherche/fear_greed/sortie/f*.png"
-      - ".github/workflows/fear_greed_page.yml"
+      - "site/**"
+      - "recherche/**"
+      - ".github/workflows/site.yml"
 
 permissions:
   contents: read
@@ -36,11 +36,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas numpy "brvm-py @ git+https://github.com/DylaneTrader/brvm-py"
-      - run: python recherche/fear_greed/page/publier.py --sortie site
+      - run: pip install -r site/requirements.txt pandas numpy "brvm-py @ git+https://github.com/DylaneTrader/brvm-py"
+      - run: python site/construire.py --indice
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site/_construit
       - id: deploiement
         uses: actions/deploy-pages@v4
