@@ -169,8 +169,100 @@ def f6_variantes() -> None:
     _sauver(fig, "f6_variantes")
 
 
+# ---------------------------------------------------------------------------
+# Analyses exploratoires du 01/01/2027 (combinaisons.py)
+# ---------------------------------------------------------------------------
+COULEURS_X = {"SP26": ROUGE, "DJIM26": ORANGE, "AAOIFI": BRUN, "BURSA": VERT, "MSCI": "#2E8B57", "FTSE": VIOLET,
+              "SP_2023_2026": BLEU_MOYEN}
+NOMS_X = {"SP26": "S&P 2026", "DJIM26": "DJIM 2026", "AAOIFI": "AAOIFI", "BURSA": "Bursa Malaysia", "MSCI": "MSCI",
+          "FTSE": "FTSE Yasaar", "SP_2023_2026": "S&P 2023-2026"}
+
+
+def f7_grille_combinaisons() -> None:
+    t = _lire("t14_grille_combinaisons")
+    t = t[t["mois"].notna()]
+    if t.empty:
+        return
+    fig, ax = plt.subplots(figsize=(6.3, 4.0))
+    for s, x in t.groupby("standard"):
+        ax.scatter(x["volatilite"], x["rendement_an"], s=12, alpha=0.75, color=COULEURS_X.get(s, GRIS),
+                   label=NOMS_X.get(s, s))
+    m = t.iloc[0]
+    ax.scatter([m["volatilite_m0"]], [m["rendement_m0_an"]], s=60, marker="*", color=ENCRE, label="Marché (M0)")
+    ax.xaxis.set_major_formatter(pct())
+    ax.yaxis.set_major_formatter(pct())
+    ax.set_xlabel("Volatilité annualisée")
+    ax.set_ylabel("Rendement total annualisé")
+    ax.set_title("Combinaisons de paramètres, fenêtre commune depuis le 30/12/2022")
+    ax.legend(fontsize=7, ncol=2)
+    _sauver(fig, "f7_grille_combinaisons")
+
+
+def f8_effets() -> None:
+    a = _lire("t15b_amplitudes").set_index("facteur")
+    noms = {"standard": "Standard", "ponderation_lib": "Pondération", "tampon_oui": "Tampon", "frequence": "Fréquence",
+            "min_titres": "Minimum de titres", "age": "Ancienneté du bilan"}
+    a = a.rename(index=noms).sort_values("rendement_an")
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.9), sharey=True)
+    axes[0].barh(a.index, a["rendement_an"], color=BLEU)
+    axes[0].xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.04))
+    axes[0].xaxis.set_major_formatter(pct())
+    axes[0].set_title("Rendement annuel")
+    axes[1].barh(a.index, a["rotation_an"], color=ORANGE)
+    axes[1].xaxis.set_major_formatter(pct())
+    axes[1].set_title("Rotation annuelle")
+    fig.suptitle("Écart entre le niveau le plus haut et le plus bas de chaque paramètre", x=0.02, ha="left",
+                 fontsize=10, fontweight="bold", color=ENCRE)
+    fig.tight_layout()
+    _sauver(fig, "f8_effets_parametres")
+
+
+def f9_comparaison() -> None:
+    s = _lire("series_comparaison", index_col=0, parse_dates=True)
+    if s.empty:
+        return
+    cols = [("S&P 2026, tampon (référence)", ROUGE, "S&P 2026 avec tampon (référence)", 1.6),
+            ("Première variante selon les critères", BRUN, "AAOIFI, bilans de 36 mois, parts égales", 1.3),
+            ("Bursa Malaysia, variante fidèle", VERT, "Bursa Malaysia", 1.0),
+            ("M1", GRIS, "Titres admis par le filtre d'activités (M1)", 1.0), ("M0", ENCRE, "Marché, rendement total (M0)", 1.2),
+            ("BRVMC", BLEU, "BRVM Composite (prix)", 1.2)]
+    fig, ax = plt.subplots(figsize=(6.3, 3.6))
+    for c, coul, lib, lw in cols:
+        if c in s:
+            x = s[c].dropna()
+            ax.plot(x.index, x / x.iloc[0] * 100, color=coul, lw=lw, label=lib)
+    ax.set_title("Indices charia et marché depuis le 29/12/2023, base 100")
+    ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(1, 7)))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%Y"))
+    ax.legend(fontsize=7)
+    _sauver(fig, "f9_comparaison_brvmc")
+
+
+def f10_annees() -> None:
+    t = _lire("t18_annees_civiles").set_index("serie")
+    lignes = {"S&P 2026, tampon (référence) (rendement total)": ("S&P 2026 avec tampon", ROUGE),
+              "Première variante selon les critères (rendement total)": ("AAOIFI, 36 mois, parts égales", BRUN),
+              "M1 : filtre d'activités seul (rendement total)": ("Filtre d'activités seul (M1)", GRIS),
+              "M0 : tous les titres (rendement total)": ("Marché, rendement total (M0)", ENCRE),
+              "BRVM Composite (prix, publié)": ("BRVM Composite (prix)", BLEU)}
+    annees = ["2024", "2025", "2026"]
+    fig, ax = plt.subplots(figsize=(6.3, 3.2))
+    larg = 0.16
+    for i, (k, (lib, coul)) in enumerate(lignes.items()):
+        if k in t.index:
+            v = [t.at[k, a] for a in annees]
+            ax.bar(np.arange(len(annees)) + (i - 2) * larg, v, width=larg, color=coul, label=lib)
+    ax.set_xticks(range(len(annees)), ["2024", "2025", "2026 (au 15/12)"])
+    ax.yaxis.set_major_formatter(pct())
+    ax.axhline(0, color=GRIS, lw=0.6)
+    ax.set_title("Rendement par année civile")
+    ax.legend(fontsize=7)
+    _sauver(fig, "f10_annees_civiles")
+
+
 def toutes() -> None:
-    for f in (f1_conformes, f2_statuts, f3_jaccard, f4_indices, f5_grille, f6_variantes):
+    for f in (f1_conformes, f2_statuts, f3_jaccard, f4_indices, f5_grille, f6_variantes, f7_grille_combinaisons,
+              f8_effets, f9_comparaison, f10_annees):
         f()
 
 

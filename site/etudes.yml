@@ -183,7 +183,8 @@ etudes:
     methode: >-
       Huit standards et une quarantaine de variantes appliqués aux états financiers publiés, revues
       trimestrielles de 2019 à 2026, aucune variante choisie sur sa performance, 7 hypothèses
-      figées avant tout calcul.
+      figées avant tout calcul. En complément exploratoire : 400 combinaisons de paramètres, activités
+      exclues, purification des dividendes et comparaison au BRVM Composite.
     source: brvm_charia
     resultats:
       - "Accord entre les listes des standards : indice de Jaccard moyen de {h1_jaccard_moyen:f2}."

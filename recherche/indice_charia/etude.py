@@ -6,6 +6,9 @@ de la source ``brvm_charia`` (recherche/sources.json) ; aucun code de Scraper-BR
 Hypothèses figées avant calcul dans 02_hypotheses.md (empreinte dans JOURNAL.md). Analyse principale : minimum
 de 5 titres conformes, bilan de moins de 24 mois. Robustesse prévue : minimum de 3 titres, bilan de 36 mois,
 sous-périodes, sans Sonatel, dates de publication reportées, capitalisation officielle.
+
+Analyses exploratoires ajoutées le 01/01/2027, après les résultats (``combinaisons.py``) : grille de combinaisons,
+activités exclues, purification des dividendes, comparaison au BRVM Composite. Tableaux t14 à t19, clés ``x_``.
 """
 from __future__ import annotations
 
@@ -519,6 +522,10 @@ def main() -> None:
         note(f"expl_conformes_dernier_{s}", ligne_e["conformes_dernier"])
         note(f"expl_revues_5plus_{s}", ligne_e["revues_5plus"])
     ecrire(pd.DataFrame(expl), "t13_standards_exploratoires")
+
+    # --- analyses exploratoires du 01/01/2027 : combinaisons, activités, purification, BRVM Composite ---
+    import combinaisons
+    combinaisons.executer(note, ecrire, tests_performance)
 
     # --- paramètres figés et contrôle ---
     note("seuil_revenus", Me.SEUIL_REVENUS)
