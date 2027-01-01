@@ -1,4 +1,4 @@
-"""Page publique de l'indice Fear & Greed BRVM (version révisée, la même que BRVM app).
+"""Page publique de l'indice Fear & Greed BRVM (version révisée de l'article, section 7).
 
 Calcule l'indice avec `indice.py` sur les données publiques de brvm-py (cours ajustés des divisions,
 valeurs échangées en FCFA, BRVM Composite, dividendes retenus, nombre de titres), puis écrit un site

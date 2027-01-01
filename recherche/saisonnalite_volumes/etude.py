@@ -4,7 +4,7 @@
 
 Écrit dans recherche/saisonnalite_volumes/sortie/ : tableaux (CSV), figures (PNG 300 dpi) et chiffres.json, d'où
 viennent tous les nombres cités dans l'article. Les données sont tirées de GitHub au commit figé de
-recherche/sources.json (voir commun/depot.py) ; aucun code de l'application de collecte n'est utilisé.
+recherche/sources.json (voir commun/depot.py) ; aucun code de Scraper-BRVM n'est utilisé.
 
 Les hypothèses (H1 à H4, S1), les mesures (M1 : valeur du marché ; M2 : rotation par titre), le modèle, les
 erreurs types (Newey-West et Driscoll-Kraay, 20 retards), la correction de Holm, la règle de décision et les

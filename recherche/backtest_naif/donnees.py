@@ -10,7 +10,7 @@ colonne par titre (codes ``SNTS.sn``) :
 - dividendes retenus par ``commun.marche`` (nets d'IRVM), au nominal ajusté et au nominal brut ;
 - cours aberrants (``outils.cours_aberrants``).
 
-Aucun code de l'application de collecte n'est importé : seules ses données sont lues.
+Aucun code de Scraper-BRVM n'est importé : seules ses données sont lues.
 """
 from __future__ import annotations
 

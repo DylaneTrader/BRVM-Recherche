@@ -1,4 +1,4 @@
-"""Filtres de conformité charia et construction des indices (réécrits pour l'étude, sans code d'application).
+"""Filtres de conformité charia et construction des indices (réécrits pour l'étude, sans code extérieur).
 
 Standards (textes vérifiés le 16/12/2026, voir README) : chaque standard fixe un dénominateur et des ratios
 plafonnés. Une variante (``Variante``) ajoute les choix de construction : traitement des titres non
@@ -41,7 +41,7 @@ class Standard:
 STANDARDS = {
     "SP23": Standard("SP23", "S&P Shariah avant septembre 2023", "cm36",
                      (("dette", .33), ("liquidites", .33), ("creances", .49))),
-    "SP23_app": Standard("SP23_app", "S&P 2023, lecture de BRVM Analytics", "cm36",
+    "SP23_cl": Standard("SP23_cl", "S&P 2023, créances et liquidités réunies", "cm36",
                          (("dette", .33), ("liquidites", .33), ("creances_liquidites", .49))),
     "SP_2023_2026": Standard("SP_2023_2026", "S&P Shariah de septembre 2023 à septembre 2026", "cm36",
                              (("dette", .33),)),
@@ -69,7 +69,7 @@ EXPLORATOIRES = ["DJIM_2023", "BURSA"]
 @dataclass(frozen=True)
 class Variante:
     nom: str
-    standard: str = "SP23_app"
+    standard: str = "SP23_cl"
     denominateur: str | None = None         # remplace celui du standard
     seuil_dette: float | None = None        # grille exploratoire
     partiel: bool = False                   # évaluation partielle des titres incomplets

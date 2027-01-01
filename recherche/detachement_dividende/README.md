@@ -14,7 +14,7 @@ Toutes les commandes se lancent à la racine du dépôt, avec l'environnement `r
 recherche/.venv/Scripts/python.exe recherche/detachement_dividende/etude.py
 ```
 
-Le script lit les données au commit figé de `recherche/sources.json` (sans aucun code de l'application de collecte) et écrit dans `sortie/` les tableaux (CSV), les figures (PNG) et `chiffres.json`, d'où viennent tous les nombres de l'article.
+Le script lit les données au commit figé de `recherche/sources.json` (sans aucun code de Scraper-BRVM) et écrit dans `sortie/` les tableaux (CSV), les figures (PNG) et `chiffres.json`, d'où viennent tous les nombres de l'article.
 
 ## Fichiers
 

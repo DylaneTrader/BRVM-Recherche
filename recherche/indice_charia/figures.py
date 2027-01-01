@@ -17,9 +17,9 @@ SORTIE = Path(__file__).resolve().parent / "sortie"
 ENCRE, BLEU, BLEU_CLAIR, GRIS = "#1F2933", "#1F4E79", "#8DB3D9", "#8A94A6"
 BLEU_MOYEN, ORANGE, VERT, ROUGE = "#4F81BD", "#D9822B", "#10B981", "#C0392B"
 VIOLET, BRUN = "#7B5EA7", "#8C6D46"
-COULEURS = {"SP23": BLEU_CLAIR, "SP23_app": BLEU, "SP_2023_2026": BLEU_MOYEN, "SP26": ROUGE, "DJIM26": ORANGE,
+COULEURS = {"SP23": BLEU_CLAIR, "SP23_cl": BLEU, "SP_2023_2026": BLEU_MOYEN, "SP26": ROUGE, "DJIM26": ORANGE,
             "MSCI": VERT, "FTSE": VIOLET, "AAOIFI": BRUN}
-NOMS = {"SP23": "S&P 2023 (créances)", "SP23_app": "S&P 2023 (BRVM Analytics)", "SP_2023_2026": "S&P 2023-2026 (dette)",
+NOMS = {"SP23": "S&P 2023 (créances)", "SP23_cl": "S&P 2023 (créances + liquidités)", "SP_2023_2026": "S&P 2023-2026 (dette)",
         "SP26": "S&P 2026", "DJIM26": "DJIM 2026", "MSCI": "MSCI", "FTSE": "FTSE Yasaar", "AAOIFI": "AAOIFI"}
 
 plt.rcParams.update({
@@ -54,7 +54,7 @@ def f1_conformes() -> None:
     t = t[t["age"] == 24]
     fig, ax = plt.subplots(figsize=(6.3, 3.5))
     for s, g in t.groupby("standard", sort=False):
-        ax.step(g["date"], g["conforme"], where="post", color=COULEURS[s], lw=1.4 if s in ("SP23_app", "SP26") else 1.0,
+        ax.step(g["date"], g["conforme"], where="post", color=COULEURS[s], lw=1.4 if s in ("SP23_cl", "SP26") else 1.0,
                 label=NOMS[s])
     ax.axhline(5, color=GRIS, ls=":", lw=0.8)
     ax.text(t["date"].min(), 5.15, "minimum de 5 titres", color=GRIS, fontsize=7)
@@ -68,7 +68,7 @@ def f1_conformes() -> None:
 
 def f2_statuts() -> None:
     t = _lire("t1_statuts_par_standard", parse_dates=["date"])
-    t = t[(t["age"] == 24) & (t["standard"] == "SP23_app")].set_index("date")
+    t = t[(t["age"] == 24) & (t["standard"] == "SP23_cl")].set_index("date")
     fig, ax = plt.subplots(figsize=(6.3, 3.3))
     cols = [("conforme", VERT, "Conformes"), ("non_conforme", ORANGE, "Non conformes"),
             ("non_evaluable", GRIS, "Non évaluables (postes non lus)")]
@@ -77,7 +77,7 @@ def f2_statuts() -> None:
     for c, coul, lib in cols:
         ax.bar(t.index, t[c], bottom=bas, width=larg, color=coul, label=lib)
         bas += t[c].to_numpy()
-    ax.set_title("Sociétés admises par le filtre d'activités, selon leur statut (S&P 2023, BRVM Analytics)")
+    ax.set_title("Sociétés admises par le filtre d'activités, selon leur statut (S&P 2023, créances et liquidités réunies)")
     ax.set_ylabel("Sociétés")
     ax.xaxis.set_major_locator(mdates.YearLocator(1))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
@@ -137,7 +137,7 @@ def f4_indices() -> None:
 def f5_grille() -> None:
     g = _lire("t9_grille_seuils")
     fig, ax = plt.subplots(figsize=(5.6, 3.3))
-    for s, c in [("SP23_app", BLEU), ("SP_2023_2026", BLEU_MOYEN), ("MSCI", VERT)]:
+    for s, c in [("SP23_cl", BLEU), ("SP_2023_2026", BLEU_MOYEN), ("MSCI", VERT)]:
         x = g[g["standard"] == s]
         ax.plot(x["seuil_dette"], x["conformes_moyen"], marker="o", ms=3, color=c, label=NOMS[s])
     ax.xaxis.set_major_formatter(pct())

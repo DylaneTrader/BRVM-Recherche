@@ -4,7 +4,7 @@
 
 Écrit dans recherche/regime_marche/sortie/ : tableaux (CSV), figures (PNG 300 dpi) et chiffres.json, d'où
 viennent tous les nombres cités dans l'article. Données tirées de GitHub au commit figé de
-recherche/sources.json ; la méthode de l'application est réécrite dans methode.py, sans import de son code.
+recherche/sources.json ; la méthode étudiée est écrite dans methode.py, sans code extérieur.
 
 Les tests suivent les hypothèses figées le 12/12/2026 (02_hypotheses.md, empreinte dans JOURNAL.md) :
 H1a, H1b, H2, H3a, H3b, H4a, H4b, H5a, H5b, correction de Holm sur les 9 tests. Le reste est de la
@@ -644,7 +644,7 @@ def main() -> None:
     tableau("t4_tests", pd.DataFrame(lignes).set_index("test"))
 
     # --- 8. Robustesse de H1 ---
-    # rendements dividendes réinvestis (régime sur l'indice de cours, comme l'application)
+    # rendements dividendes réinvestis (régime calculé sur l'indice de cours)
     rt = D.brvmc_rt()
     lignes = []
     for h in (20, 60):

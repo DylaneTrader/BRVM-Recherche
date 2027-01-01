@@ -1,4 +1,4 @@
-"""Méthodes de référence auxquelles le régime de l'application est comparé.
+"""Méthodes de référence auxquelles la méthode de régime étudiée est comparée.
 
 - Datation des phases haussières et baissières de Pagan et Sossounov (2003), dérivée de Bry et Boschan (1971),
   telle que la décrivent Edwards, Biscarri et Pérez de Gracia (2003) : données mensuelles, sommets et creux

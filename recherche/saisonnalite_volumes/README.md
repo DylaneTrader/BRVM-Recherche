@@ -14,7 +14,7 @@ Depuis la racine du dépôt, avec l'environnement `recherche/.venv` (voir [`../R
 recherche/.venv/Scripts/python.exe recherche/saisonnalite_volumes/etude.py
 ```
 
-Les données sont lues au commit figé de `recherche/sources.json` (Scraper-BRVM, données au 29/10/2026), sans aucun code de l'application. Le script écrit dans `sortie/` les tableaux (CSV), les figures (PNG) et `chiffres.json`, d'où viennent tous les nombres de l'article.
+Les données sont lues au commit figé de `recherche/sources.json` (Scraper-BRVM, données au 29/10/2026), sans aucun code extérieur. Le script écrit dans `sortie/` les tableaux (CSV), les figures (PNG) et `chiffres.json`, d'où viennent tous les nombres de l'article.
 
 ## Fichiers
 

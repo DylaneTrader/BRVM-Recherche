@@ -167,7 +167,7 @@ Ajouter l'étude au tableau de `recherche/README.md` dès la phase 1, avec son
 ## 3. Conventions de recherche/ (non négociables)
 
 - **Indépendance** : `recherche/` (dépôt BRVM-Recherche) n'importe rien de Scraper-BRVM (`scraper/`,
-  `quant/`, `lecture_donnees.py`…) ni de BRVM app ; il n'en lit que les
+  `quant/`, `lecture_donnees.py`…) ni d'aucune application ; il n'en lit que les
   données, au commit figé. Les règles de marché sont dans
   `commun/marche.py` ; s'il en manque une, l'y ajouter.
 - **Données à un commit figé** : `recherche/sources.json` fixe le commit et
@@ -202,8 +202,9 @@ concentration de la capitalisation.
 - Elle n'automatise pas une étude : chaque phase attend une validation. Une
   tâche planifiée ne convient qu'à une note récurrente, pas à une étude.
 - Elle n'écrit jamais dans `data/`.
-- Elle ne fait pas entrer une méthode dans `quant/` ni dans BRVM app : cela
-  se décide après publication, dans un travail séparé.
+- Elle ne fait pas entrer une méthode dans `quant/` ni dans un outil : cela
+  se décide après publication, dans un travail séparé. Une étude ne parle
+  d'aucune application : elle reste indépendante.
 
 ---
 

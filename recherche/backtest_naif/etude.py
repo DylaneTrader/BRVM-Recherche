@@ -484,7 +484,7 @@ def main() -> None:
     note("rob_S4_C4_dernier_max", s4["delta_dernier"].max())
     note("rob_S4_C4_dernier_n_negatifs", int((s4["delta_dernier"] < 0).sum()))
 
-    # ---- descriptif : J+3 partout, convention de l'application ----
+    # ---- descriptif : J+3 partout (convention de règlement-livraison) ----
     print("Analyses descriptives…", flush=True)
     taches = [(spec, Mo.Parametres(contraintes=TOUTES, j3_partout=True)) for spec in STRATEGIES.values()]
     res = simuler_lot(taches)

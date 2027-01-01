@@ -2,7 +2,7 @@
 
 Le modèle de Black et Litterman combine un a priori (les rendements que suppose l'équilibre du marché) et des vues de l'investisseur pour produire des rendements espérés, puis une allocation. L'étude demande si une allocation Black-Litterman fait mieux, nette des frais et exécutée de façon réaliste (J+1 à J+5, limite de ±7,5 %, séances sans échange, participation au volume), que les parts égales et que la pondération par la capitalisation sur les actions de la BRVM, et d'où vient l'écart : de l'a priori, des vues ou de la rotation.
 
-Origine : le tableau de bord et le simulateur de `DylaneTrader/Reporting` allouent par Black-Litterman sur des vues Prophet (code de Scraper-BRVM, `quant/portfolio.py`). Deux évaluations exploratoires de cette implémentation (tableau de bord, 01/11/2026 : 17 % par an contre 29 % pour les parts égales ; moteur de BRVM app, 30/11/2026 : +22,7 % par an contre +38,1 % pour les parts égales achetées et conservées) motivent l'étude ; elles ne la remplacent pas, et les hypothèses ont été figées sans s'y ajuster.
+Origine : deux évaluations exploratoires d'une allocation Black-Litterman sur des vues Prophet, calculée avec le code de Scraper-BRVM (`quant/portfolio.py`), ont donné 17 % par an contre 29 % pour les parts égales (01/11/2026), puis +22,7 % par an contre +38,1 % pour les parts égales achetées et conservées (30/11/2026). Elles motivent l'étude ; elles ne la remplacent pas, et les hypothèses ont été figées sans s'y ajuster.
 
 État : **phase 4 terminée, en attente de relecture** (phases 2 à 4 faites par Claude le 12/12/2026 sans validation de l'utilisateur, à sa demande). Hypothèses figées avant tout calcul (empreinte dans [`JOURNAL.md`](JOURNAL.md)). L'article et la déclaration sur l'IA sont en brouillon, hors du dépôt, jusqu'à la relecture.
 
@@ -16,7 +16,7 @@ Depuis la racine du dépôt, avec l'environnement `recherche/.venv` (voir [`../R
 recherche/.venv/Scripts/python.exe recherche/black_litterman/etude.py
 ```
 
-Le script lit les données au commit figé de `recherche/sources.json` (aucun code de Scraper-BRVM ni de BRVM app) et écrit dans `sortie/` les tableaux (CSV), les figures (PNG) et `chiffres.json`, d'où viennent tous les nombres de l'article. Durée : moins d'une minute à quelques minutes.
+Le script lit les données au commit figé de `recherche/sources.json` (aucun code de Scraper-BRVM ni d'aucune application) et écrit dans `sortie/` les tableaux (CSV), les figures (PNG) et `chiffres.json`, d'où viennent tous les nombres de l'article. Durée : moins d'une minute à quelques minutes.
 
 ## Fichiers
 

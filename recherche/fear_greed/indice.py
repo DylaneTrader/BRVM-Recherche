@@ -5,7 +5,7 @@ percentile sur une fenêtre glissante de 504 séances (environ deux ans) ; le sc
 rangs disponibles. Transposition à la BRVM de la méthode de CNN, sans ses composantes sur les options,
 les obligations à haut rendement et les valeurs refuges.
 
-Version révisée (section 7 de l'étude, celle de BRVM app) : momentum et volatilité baissière calculés sur
+Version révisée (section 7 de l'étude) : momentum et volatilité baissière calculés sur
 le BRVM Composite dividendes réinvestis, rangs sur 756 séances (environ trois ans), trois piliers à poids
 égaux (tendance ; participation et force ; demande et volatilité baissière), score lissé sur 10 séances.
 """

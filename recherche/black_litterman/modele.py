@@ -1,4 +1,4 @@
-"""Modèle de Black et Litterman réécrit pour l'étude (aucun import de Scraper-BRVM ni de BRVM app).
+"""Modèle de Black et Litterman réécrit pour l'étude (aucun import de Scraper-BRVM ni d'aucune application).
 
 - univers d'investissement à une date ;
 - covariance rétrécie vers la corrélation constante (Ledoit et Wolf, 2004b) ;

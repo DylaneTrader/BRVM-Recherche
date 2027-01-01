@@ -61,11 +61,11 @@ etudes:
     publiee: false
     titre: Régime de marché
     question: >-
-      La méthode de régime de BRVM Analytics (six états définis par le cours, la moyenne mobile à
+      Une méthode de régime à six états (définis par le cours, la moyenne mobile à
       50 séances et celle à 200 séances, filtrés, et la participation des titres) sépare-t-elle ce
       qui suit sur la BRVM, et retrouve-t-elle les phases des méthodes de référence ?
     methode: >-
-      Méthode de l'application réécrite à l'identique, comparée à la datation de Pagan et Sossounov
+      Méthode écrite pour l'étude, comparée à la datation de Pagan et Sossounov
       et à un modèle de Markov à deux états. Rendements futurs testés par bootstrap sous trois modèles
       nuls, erreurs de Newey-West, 9 tests avec correction de Holm. Hypothèses figées avant tout calcul.
     resultats:

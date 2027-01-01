@@ -1,7 +1,7 @@
 """Indice charia de la BRVM : standards, paramètres et effets. Calculs, tableaux, figures et chiffres.
 
 Écrit dans recherche/indice_charia/sortie/ : tableaux (CSV), figures (PNG) et chiffres.json. Données au commit
-de la source ``brvm_charia`` (recherche/sources.json) ; aucun code de Scraper-BRVM ni de BRVM Analytics.
+de la source ``brvm_charia`` (recherche/sources.json) ; aucun code de Scraper-BRVM ni d'aucune application.
 
 Hypothèses figées avant calcul dans 02_hypotheses.md (empreinte dans JOURNAL.md). Analyse principale : minimum
 de 5 titres conformes, bilan de moins de 24 mois. Robustesse prévue : minimum de 3 titres, bilan de 36 mois,
@@ -158,7 +158,7 @@ def decision(valeur: float, confirme, rejete) -> str:
 # Variantes
 # ---------------------------------------------------------------------------
 def variantes(min_titres: int, age: int) -> list[Variante]:
-    b = Variante("base", min_titres=min_titres, age_max=age, etiquette="SP23_app, capitalisation plafonnée à 20 %",
+    b = Variante("base", min_titres=min_titres, age_max=age, etiquette="SP23_cl, capitalisation plafonnée à 20 %",
                  groupe="base")
     vs = [b] + [replace(b, nom=f"std_{s}", standard=s, etiquette=Me.STANDARDS[s].nom, groupe="standard") for s in Me.ORDRE]
     for d, lib in [("cap", "capitalisation du jour"), ("cm12", "moyenne 12 mois"), ("cm24", "moyenne 24 mois"),
@@ -190,7 +190,7 @@ def variantes(min_titres: int, age: int) -> list[Variante]:
 def robustesses(min_titres: int, age: int) -> list[Variante]:
     b = Variante("base", min_titres=min_titres, age_max=age)
     out = []
-    for s in ("SP23_app", "SP_2023_2026", "SP26", "AAOIFI"):
+    for s in ("SP23_cl", "SP_2023_2026", "SP26", "AAOIFI"):
         bs = replace(b, standard=s)
         out += [replace(bs, nom=f"rob_{s}_sans_snts", sans=("SNTS.sn",), etiquette=f"{s} sans Sonatel", groupe="robustesse"),
                 replace(bs, nom=f"rob_{s}_report", report_mois=3, etiquette=f"{s}, dates estimées reportées de 3 mois",
@@ -275,10 +275,10 @@ def main() -> None:
     comp = pd.DataFrame({s: {t: 1 for t in listes[(24, s, dern)]} for s in Me.ORDRE}).fillna(0).astype(int)
     ecrire(comp.sort_index(), "t3_conformes_derniere_revue", index=True)
 
-    # --- H2 : non évaluables contre non conformes (SP23_app) ---
+    # --- H2 : non évaluables contre non conformes (SP23_cl) ---
     h2 = {}
     for age in (24, 36):
-        x = t1[(t1["age"] == age) & (t1["standard"] == "SP23_app")].copy()
+        x = t1[(t1["age"] == age) & (t1["standard"] == "SP23_cl")].copy()
         x["plus_non_evaluables"] = x["non_evaluable"] > x["non_conforme"]
         part = float(x["plus_non_evaluables"].mean())
         h2[age] = part
@@ -434,7 +434,7 @@ def main() -> None:
     # --- grille de seuils de dette (exploratoire) ---
     grille = []
     for s in (0.20, 0.25, 0.30, 0.33, 0.40, 0.50):
-        for std in ("SP23_app", "SP_2023_2026", "MSCI"):
+        for std in ("SP23_cl", "SP_2023_2026", "MSCI"):
             v = Variante("g", standard=std, seuil_dette=s)
             n = [int((Me.evaluer(d, v)["statut"] == "conforme").sum()) for d in revues]
             grille.append({"standard": std, "seuil_dette": s, "conformes_moyen": float(np.mean(n)),
@@ -501,7 +501,7 @@ def main() -> None:
     tj = pd.read_csv(SORTIE / "t2_jaccard_24.csv")
     for _, x in tj.iterrows():
         note(f"jaccard_{x['a']}_{x['b']}", x["jaccard"])
-    capi, actif = {"SP23", "SP23_app", "SP_2023_2026", "SP26", "DJIM26", "AAOIFI"}, {"MSCI", "FTSE"}
+    capi, actif = {"SP23", "SP23_cl", "SP_2023_2026", "SP26", "DJIM26", "AAOIFI"}, {"MSCI", "FTSE"}
     croise = tj[(tj["a"].isin(capi) & tj["b"].isin(actif)) | (tj["a"].isin(actif) & tj["b"].isin(capi))]
     note("jaccard_croise_moyen", float(croise["jaccard"].mean()))
     note("seances_n", len(D.seances()))

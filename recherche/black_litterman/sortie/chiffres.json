@@ -692,11 +692,11 @@
  "param_commission_brvm": 0.002,
  "param_commission_dcbr": 0.001,
  "param_seuil_test": 0.05,
- "motivation_reporting_bl": 0.17,
- "motivation_reporting_ew": 0.29,
- "motivation_reporting_rotation": 6.9,
- "motivation_app_bl": 0.227,
- "motivation_app_ew_bh": 0.381,
+ "motivation_eval1_bl": 0.17,
+ "motivation_eval1_ew": 0.29,
+ "motivation_eval1_rotation": 6.9,
+ "motivation_eval2_bl": 0.227,
+ "motivation_eval2_ew_bh": 0.381,
  "empreinte_hypotheses": "099a17684dfa4bf799c381fdfb61ed76626c33537458c68379fc67c7de6e69b2",
  "n_chiffres": 700
 }

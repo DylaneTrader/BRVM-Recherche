@@ -4,7 +4,7 @@
 
 Écrit dans recherche/fear_greed/sortie/ : tableaux (CSV), figures (PNG 300 dpi) et chiffres.json, d'où
 viennent tous les nombres cités dans l'article. Les données sont tirées de GitHub au commit figé de
-recherche/sources.json (voir commun/depot.py) ; aucun code de l'application de collecte n'est utilisé.
+recherche/sources.json (voir commun/depot.py) ; aucun code de Scraper-BRVM n'est utilisé.
 
 Échantillons chronologiques : calibration (jusqu'en 2018), validation (2019-2022), test (2023 à la fin).
 """

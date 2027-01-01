@@ -1,6 +1,6 @@
 # Travaux de recherche
 
-Études sur le marché de la BRVM, destinées à être publiées. Chacune vit dans son dossier, avec son code, ses résultats et son article. Le dossier a quitté `DylaneTrader/brvm-app` pour `DylaneTrader/Scraper-BRVM`, puis, le 01/11/2026, ce dépôt dédié à la recherche (`DylaneTrader/BRVM-Recherche`). Il ne lit que les données de Scraper-BRVM.
+Études sur le marché de la BRVM, destinées à être publiées. Chacune vit dans son dossier, avec son code, ses résultats et son article. Le dossier est passé par `DylaneTrader/Scraper-BRVM` avant de rejoindre, le 01/11/2026, ce dépôt dédié à la recherche (`DylaneTrader/BRVM-Recherche`). Il ne lit que les données de Scraper-BRVM.
 
 Ce dépôt public ne contient que le code de calcul de chaque étude et, une fois l'article achevé, son Word et son PDF. Les textes de recherche (fiches de pertinence, revues de littérature, hypothèses, scripts qui construisent l'article) restent sur le poste de l'auteur.
 
@@ -24,8 +24,8 @@ Chaque étude suit cinq phases, chacune validée avant la suivante : pertinence 
 
 ## Principes
 
-- **Indépendance.** Le code de recherche n'importe rien de Scraper-BRVM (`scraper/`, `quant/`, `lecture_donnees.py`…) ni de BRVM app : il n'en lit que les données. Les règles de traitement des données sont réécrites dans `commun/marche.py`, et chaque indice dans le dossier de son étude. Une méthode n'entre dans `quant/` ou dans une application qu'une fois publiée.
-- **Données tirées de GitHub, à un commit figé.** `sources.json` désigne le dépôt, le commit et les seuls fichiers lus. `commun/depot.py` les extrait dans `.donnees/` (ignoré par git) au premier calcul. Un même commit donne toujours les mêmes résultats, quel que soit le jour d'exécution. Source commune, `brvm` : le dépôt de données `DylaneTrader/Scraper-BRVM` (données au 29/10/2026). Toutes les études, `fear_greed/` compris, la lisent depuis le 01/11/2026 ; auparavant, les données venaient de `DylaneTrader/brvm-app` (commit `ca9470c`, données au 07/10/2026). `indice_charia/` lit en plus la source `brvm_charia` (même dépôt, commit plus récent), seule à contenir les postes des états financiers.
+- **Indépendance.** Le code de recherche n'importe rien de Scraper-BRVM (`scraper/`, `quant/`, `lecture_donnees.py`…) ni d'aucune application : il n'en lit que les données. Les règles de traitement des données sont réécrites dans `commun/marche.py`, et chaque indice dans le dossier de son étude. Chaque étude est indépendante de tout outil qui pourrait ensuite reprendre sa méthode.
+- **Données tirées de GitHub, à un commit figé.** `sources.json` désigne le dépôt, le commit et les seuls fichiers lus. `commun/depot.py` les extrait dans `.donnees/` (ignoré par git) au premier calcul. Un même commit donne toujours les mêmes résultats, quel que soit le jour d'exécution. Source commune, `brvm` : le dépôt de données `DylaneTrader/Scraper-BRVM` (données au 29/10/2026). Toutes les études, `fear_greed/` compris, la lisent depuis le 01/11/2026 ; auparavant, les données venaient d'un ancien dépôt de données (commit `ca9470c`, données au 07/10/2026 ; voir `fear_greed/README.md`). `indice_charia/` lit en plus la source `brvm_charia` (même dépôt, commit plus récent), seule à contenir les postes des états financiers.
 - **Chiffres traçables.** Chaque étude écrit ses nombres dans `sortie/chiffres.json`. L'article les cite par leur clé. Un chiffre absent fait échouer la construction du document, comme un renvoi inconnu ou un tiret cadratin.
 
 ## Collecte des données

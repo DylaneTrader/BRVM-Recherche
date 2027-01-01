@@ -1,4 +1,4 @@
-"""Méthode de régime étudiée, réécrite à l'identique de l'application (``mm_50_200_filtre``), sans l'importer.
+"""Méthode de régime étudiée (``mm_50_200_filtre``), écrite pour l'étude.
 
 Trois comparaisons, chacune filtrée par une bande de 1 % et trois séances de confirmation :
 - direction : prix et MM200 (tendance de fond) ;
@@ -17,7 +17,7 @@ Trois comparaisons, chacune filtrée par une bande de 1 % et trois séances de c
 La participation MM200 est la part des titres cotés depuis au moins 200 séances dont le dernier cours dépasse
 leur propre MM200 ; zones : faible (au plus 40 %), mitigée, large (au moins 60 %).
 
-Les noms des régimes restent ceux de l'application, en anglais pour les deux extrêmes.
+Les noms des régimes sont ceux de la méthode, en anglais pour les deux extrêmes.
 """
 from __future__ import annotations
 
@@ -93,7 +93,7 @@ def episodes(regimes: pd.Series) -> pd.DataFrame:
 
 def participation(cours: pd.DataFrame, n: int = MM_LONG) -> pd.Series:
     """Part (en %) des titres cotés depuis au moins ``n`` séances dont le dernier cours dépasse leur MM ``n`` (au
-    moins 90 % de la fenêtre renseignée), comme dans l'application."""
+    moins 90 % de la fenêtre renseignée)."""
     cf = cours.ffill()
     cote = cf.notna().rolling(n).sum() >= n
     mm = cf.rolling(n, min_periods=int(n * 0.9)).mean()

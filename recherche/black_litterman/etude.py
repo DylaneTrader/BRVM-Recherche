@@ -4,7 +4,7 @@
 
 Écrit dans recherche/black_litterman/sortie/ : tableaux (CSV), figures (PNG) et chiffres.json, d'où viennent
 tous les nombres cités dans l'article. Données au commit figé de recherche/sources.json ; aucun code de
-Scraper-BRVM ni de BRVM app n'est importé. Les règles appliquées sont celles de 02_hypotheses.md, figées le
+Scraper-BRVM ni d'aucune application n'est importé. Les règles appliquées sont celles de 02_hypotheses.md, figées le
 12/12/2026 avant tout calcul (empreinte SHA-256 dans JOURNAL.md).
 """
 from __future__ import annotations
@@ -479,9 +479,9 @@ def main() -> None:
                    "n_boot": 4999, "nettoyage": BL.NETTOYAGE, "mom_debut": BL.MOM_DEBUT, "mom_fin": BL.MOM_FIN,
                    "irvm": 0.12, "commission_brvm": 0.002, "commission_dcbr": 0.001, "seuil_test": 0.05}.items():
         note(f"param_{cle}", v)
-    # évaluations exploratoires de l'application, connues avant l'étude (motivation seulement)
-    for cle, v in {"reporting_bl": 0.17, "reporting_ew": 0.29, "reporting_rotation": 6.9,
-                   "app_bl": 0.227, "app_ew_bh": 0.381}.items():
+    # évaluations exploratoires antérieures, connues avant l'étude (motivation seulement)
+    for cle, v in {"eval1_bl": 0.17, "eval1_ew": 0.29, "eval1_rotation": 6.9,
+                   "eval2_bl": 0.227, "eval2_ew_bh": 0.381}.items():
         note(f"motivation_{cle}", v)
     h = Path(__file__).resolve().parent / "02_hypotheses.md"
     note("empreinte_hypotheses", hashlib.sha256(h.read_bytes()).hexdigest() if h.exists() else "non disponible")

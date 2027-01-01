@@ -25,5 +25,5 @@ Sans clone voisin, les données sont téléchargées depuis GitHub avec un jeton
 
 ## Historique
 
-`recherche/` a été créé dans `DylaneTrader/brvm-app`, puis déplacé dans Scraper-BRVM et enfin ici le
-01/11/2026. Son historique antérieur est dans ces deux dépôts.
+`recherche/` a d'abord vécu dans deux autres dépôts de l'auteur, dont Scraper-BRVM, avant d'arriver ici le
+01/11/2026. Son historique antérieur est dans ces dépôts.
