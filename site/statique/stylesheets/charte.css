@@ -5,6 +5,9 @@
   --bleu-100: #F2F5FF; --bleu-200: #B9CCFE; --bleu-300: #7EA7F9; --bleu-400: #4284EB;
   --bleu-500: #0C64CF; --bleu-600: #0456A4; --bleu-700: #01467A; --bleu-800: #003250;
   --bleu-900: #001A26; --or: #D4A84B; --or-fonce: #8A6A1F; --gris-700: #686D71;
+  /* Material compose sa pile de polices à partir de --md-text-font et --md-code-font */
+  --md-text-font: Cambria, Caladea, Georgia, "Times New Roman";
+  --md-code-font: "JetBrains Mono", "Cascadia Mono", Consolas;
   --md-text-font-family: Cambria, Caladea, Georgia, "Times New Roman", serif;
   --md-code-font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 }
