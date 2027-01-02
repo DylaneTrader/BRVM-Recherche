@@ -11,7 +11,7 @@ theme:
   name: material
   language: fr
   font: false
-  favicon: assets/logo.svg
+  favicon: assets/favicon.svg
   logo: assets/logo.svg
   palette:
     - media: "(prefers-color-scheme: light)"

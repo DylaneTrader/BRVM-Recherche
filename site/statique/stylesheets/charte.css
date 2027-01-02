@@ -1,11 +1,12 @@
-/* Charte commune avec l'ancienne page Fear & Greed :
-   bleu marine royal, accent corail, neutres froids, police à empattements. */
+/* Identité Dylane Ndoudy (charte : dépôt DylaneTrader/DylaneTrader, dossier identite/) :
+   nuit, royal, or en signature, neutres froids, Cambria et son repli libre Caladea. */
+@import url("https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap");
 :root {
   --bleu-100: #F2F5FF; --bleu-200: #B9CCFE; --bleu-300: #7EA7F9; --bleu-400: #4284EB;
   --bleu-500: #0C64CF; --bleu-600: #0456A4; --bleu-700: #01467A; --bleu-800: #003250;
-  --bleu-900: #001A26; --corail: #EF5C4B; --gris-700: #686D71;
-  --md-text-font-family: Cambria, Georgia, "Times New Roman", serif;
-  --md-code-font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --bleu-900: #001A26; --or: #D4A84B; --or-fonce: #8A6A1F; --gris-700: #686D71;
+  --md-text-font-family: Cambria, Caladea, Georgia, "Times New Roman", serif;
+  --md-code-font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 }
 
 [data-md-color-scheme="default"] {
@@ -13,7 +14,7 @@
   --md-primary-fg-color--light: var(--bleu-700);
   --md-primary-fg-color--dark: #00121B;
   --md-primary-bg-color: #fff;
-  --md-accent-fg-color: var(--corail);
+  --md-accent-fg-color: var(--bleu-500);
   --md-typeset-a-color: var(--bleu-500);
   --md-default-bg-color: #FAFAFC;
 }
@@ -22,7 +23,7 @@
   --md-primary-fg-color: var(--bleu-900);
   --md-primary-fg-color--light: var(--bleu-700);
   --md-primary-fg-color--dark: #00121B;
-  --md-accent-fg-color: var(--corail);
+  --md-accent-fg-color: var(--or);
   --md-typeset-a-color: var(--bleu-300);
   --md-default-bg-color: #00121B;
   --md-default-fg-color--light: var(--bleu-200);
@@ -32,7 +33,14 @@
 body, input { font-family: var(--md-text-font-family); }
 .md-typeset { font-size: .86rem; line-height: 1.65; }
 .md-typeset h1 { font-weight: 700; color: var(--md-default-fg-color); letter-spacing: -.01em; }
+.md-typeset h1:not(.accueil-hero h1)::after { content: ""; display: block; width: 40px; height: 3px; margin-top: .45em;
+  border-radius: 2px; background: var(--or); }
 .md-typeset h2 { font-weight: 700; }
+.md-typeset .surtitre, .md-typeset .indice-jour .surtitre { color: var(--or); }
+.md-header__button.md-logo img { height: 1.7rem; }
+.md-typeset .grid.cards > ul > li { transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
+@media (hover: hover) { .md-typeset .grid.cards > ul > li:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0,50,80,.07), 0 6px 16px rgba(0,50,80,.07); } }
+@media (prefers-reduced-motion: reduce) { .md-typeset .grid.cards > ul > li { transition: none; } .md-typeset .grid.cards > ul > li:hover { transform: none; } }
 .md-tabs { background-color: var(--bleu-800); }
 .md-header { box-shadow: none; border-bottom: 1px solid var(--bleu-700); }
 
