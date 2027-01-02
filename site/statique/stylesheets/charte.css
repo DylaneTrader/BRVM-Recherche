@@ -33,7 +33,11 @@
   --md-hue: 205;
 }
 
-body, input { font-family: var(--md-text-font-family); }
+/* Police posée en clair : Material redéfinit --md-text-font-family sur body */
+body, input, .md-typeset, .md-header, .md-tabs, .md-nav, .md-footer, .md-search__input {
+  font-family: Cambria, Caladea, Georgia, "Times New Roman", serif;
+}
+code, kbd, pre, .md-typeset code { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
 .md-typeset { font-size: .86rem; line-height: 1.65; }
 .md-typeset h1 { font-weight: 700; color: var(--md-default-fg-color); letter-spacing: -.01em; }
 .md-typeset h1:not(.accueil-hero h1)::after { content: ""; display: block; width: 40px; height: 3px; margin-top: .45em;
