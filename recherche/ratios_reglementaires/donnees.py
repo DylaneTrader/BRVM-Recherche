@@ -32,8 +32,8 @@ M = Marche(DATA)
 # ---------------------------------------------------------------------------
 # Paramètres fixés dans 02_hypotheses.md
 # ---------------------------------------------------------------------------
-# Seuils réglementaires : RELEVÉS DANS DES PROSPECTUS DE FCP VISÉS PAR L'AMF-UMOA (NSIA 2025, CGF 2024,
-# Kaydan 2023), À VÉRIFIER SUR LE TEXTE de l'Instruction n° 66/CREPMF/2021, qui n'a pas pu être lu.
+# Seuils réglementaires : RELEVÉS DANS DES PROSPECTUS DE FCP VISÉS PAR L'AMF-UMOA (NSIA 2025,
+# Kaydan 2023 et un troisième de 2024), À VÉRIFIER SUR LE TEXTE de l'Instruction n° 66/CREPMF/2021, qui n'a pas pu être lu.
 SEUILS = {
     "emetteur": 0.15,            # R1 : titres d'un même émetteur (actif brut)
     "emetteur_indice": 0.20,     # R1 : action pesant plus de 10 % de la capitalisation de la BRVM
